@@ -1,0 +1,93 @@
+# Command line
+
+Ping, traceroute and MTR from the shell.
+
+```bash
+icmpx                          # terminal UI (the default)
+icmpx tui                      # terminal UI
+icmpx gui                      # desktop UI (needs icmpx[desktop])
+icmpx ping HOST [-c 4] [-i 1.0] [-s 0] [-W 1.0]
+icmpx trace HOST [-m 30] [-n] [-W 1.0]
+icmpx mtr HOST [-c 10] [-i 1.0] [-m 30] [-n] [-s 0] [-W 1.0]
+```
+
+## Options
+
+| Option             | Commands               | Meaning                       | Default  |
+| ------------------ | ---------------------- | ----------------------------- | -------- |
+| `-c`, `--count`    | `ping`, `mtr`          | pings, or MTR rounds          | 4 and 10 |
+| `-i`, `--interval` | `ping`, `mtr`          | seconds between them          | 1.0      |
+| `-s`, `--size`     | `ping`, `mtr`          | payload bytes                 | 0        |
+| `-W`, `--timeout`  | `ping`, `trace`, `mtr` | seconds to wait for an answer | 1.0      |
+| `-m`, `--max-hops` | `trace`, `mtr`         | largest TTL                   | 30       |
+| `-n`, `--no-dns`   | `trace`, `mtr`         | do not resolve hop names      | off      |
+
+`Ctrl+C` stops early and keeps what was measured.
+
+## ping
+
+One line per reply. In a terminal, the trend of the latest replies stays under them.
+
+=== "Command"
+
+    ```bash
+    icmpx ping 127.0.0.1 -c 3
+    ```
+
+=== "Output"
+
+    ```text
+    127.0.0.1 seq=1 ttl=64 rtt=0.15 ms
+    127.0.0.1 seq=2 ttl=64 rtt=0.10 ms
+    127.0.0.1 seq=3 ttl=64 rtt=0.21 ms
+    3 sent, 3 received, 0% loss, min/avg/max/stdev = 0.10/0.15/0.21/0.04 ms
+    ```
+
+![icmpx ping in a terminal, with the trend line](assets/images/cli-ping.svg)
+
+## trace
+
+In a terminal, a table fills in below the prompt and stays there. Piped, it prints a line per hop.
+
+=== "In a terminal"
+
+    ![The icmpx trace table](assets/images/cli-trace.svg)
+
+=== "Piped"
+
+    ```bash
+    icmpx trace 127.0.0.1 -n | cat
+    ```
+
+    ```text
+     1  127.0.0.1  0.15 ms  0.04 ms  0.03 ms
+    ```
+
+## mtr
+
+The route again and again, with loss and latency per hop. Piped, it prints the final table.
+
+=== "In a terminal"
+
+    ![The icmpx mtr table while it runs](assets/images/cli-mtr.svg)
+
+=== "Piped"
+
+    ```bash
+    icmpx mtr 127.0.0.1 -c 3 -i 0.2 -n | cat
+    ```
+
+    ```text
+        Host        Loss  Sent   Last    Avg   Best  Worst  StDev
+     1  127.0.0.1     0%     3    0.2    0.2    0.2    0.2    0.0
+    ```
+
+## Exit status
+
+| Command | 0 when                  |
+| ------- | ----------------------- |
+| `ping`  | at least one reply came |
+| `trace` | the target answered     |
+| `mtr`   | the target answered     |
+
+Otherwise, and on any error, the status is 1.

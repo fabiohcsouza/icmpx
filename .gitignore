@@ -12,3 +12,8 @@ wheels/
 .mypy_cache
 .pytest_cache
 .coverage
+# Built documentation site
+site/
+.cache/
+# images of the Portuguese pages, copied by the docs task
+docs/pt-BR/assets/

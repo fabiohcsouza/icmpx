@@ -57,6 +57,7 @@ dev = [
     "taskipy>=1.14.1",
     "ty>=0.0.26",
 ]
+docs = ["zensical==0.1.8"]
 
 [tool.ruff]
 line-length = 120
@@ -118,3 +119,5 @@ type = "ty check"
 sec = "bandit -q -r icmpx && pip-audit"
 test = "pytest"
 check = "task lint && task type && task sec && task test"
+# The documentation site: English into site/, Portuguese into site/pt-BR. Needs --group docs.
+docs = "cp -r docs/assets docs/pt-BR/ && zensical build --clean --strict && zensical build --clean --strict -f zensical.pt-BR.toml"
