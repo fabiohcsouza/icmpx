@@ -32,7 +32,19 @@ _ERROR_NAMES = {
 
 @dataclass(frozen=True, slots=True)
 class Reply:
-    """The answer to one echo request. `rtt` is None on a timeout."""
+    """The answer to one echo request. A timeout or an ICMP error is a `Reply` too, not an exception.
+
+    `print(reply)` gives a line such as `127.0.0.1 seq=1 ttl=64 rtt=0.15 ms`.
+
+    Attributes:
+        target: Address the request was sent to.
+        seq: Sequence number.
+        addr: Who answered: the target, or a router on the way.
+        rtt: Round trip in milliseconds; None on a timeout.
+        ttl: TTL of the answering packet.
+        type: ICMP type of the answer.
+        code: ICMP code of the answer.
+    """
 
     target: str  # address the request was sent to
     seq: int
@@ -72,7 +84,13 @@ class Reply:
 
 @dataclass(frozen=True, slots=True)
 class Hop:
-    """One TTL of a traceroute."""
+    """One TTL of a traceroute.
+
+    Attributes:
+        ttl: The TTL probed.
+        replies: One `Reply` per probe.
+        hostname: Name of `addr`, with `resolve_dns=True`.
+    """
 
     ttl: int
     replies: tuple[Reply, ...]
@@ -104,6 +122,13 @@ class Stats:
         stats = stats.add(reply)
     print(stats)
     ```
+
+    Attributes:
+        sent: Requests counted.
+        received: Requests that had an answer.
+        last: Last rtt in milliseconds, or None with no answer.
+        min: Lowest rtt in milliseconds, or None with no answer.
+        max: Highest rtt in milliseconds, or None with no answer.
     """
 
     sent: int = 0

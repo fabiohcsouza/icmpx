@@ -90,184 +90,49 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
+A referência abaixo sai das docstrings do código, que são em inglês.
+
 ## Client
 
-```py
-Client(timeout: float = 1.0, ttl: int = 64, source: str | None = None, privileged: bool = False)
-```
-
-Um socket IPv4, aberto no primeiro uso e fechado por `close()` ou no fim do bloco `with`.
-Um client não é seguro entre threads: use um por thread.
-
-- `timeout`: segundos de espera por cada resposta.
-- `ttl`: TTL de `probe` e `ping`.
-- `source`: endereço local de origem. O Windows ignora.
-- `privileged`: usar um socket raw, nunca um socket de ping.
-
-```py
-client.probe(target, *, ttl=None, timeout=None, size=0) -> Reply
-client.ping(target, count=4, *, interval=1.0, timeout=None, size=0) -> list[Reply]
-client.traceroute(target, *, max_hops=30, probes=3, timeout=None, size=0, resolve_dns=False) -> list[Hop]
-client.hops(target, *, max_hops=30, probes=3, timeout=None, size=0, resolve_dns=False) -> Iterator[Hop]
-client.close() -> None
-```
-
-`ttl` e `timeout` em `None` usam os valores do client. `hops` é o `traceroute` entregando cada salto assim que
-é medido.
-
-```python
-from icmpx import Client
-
-with Client(timeout=2.0) as client:
-    print(client.probe("127.0.0.1"))
-    for reply in client.ping("127.0.0.1", count=2, interval=0.2):
-        print(reply)
-    for hop in client.hops("127.0.0.1", probes=1):
-        print(hop)
-```
+::: icmpx.Client
 
 ## ping
 
-```py
-ping(target, count=4, *, interval=1.0, timeout=1.0, size=0) -> list[Reply]
-```
-
-Envia `count` echo requests, um a cada `interval` segundos, em um socket aberto para essa chamada.
-
-```python
-from icmpx import ping
-
-for reply in ping("127.0.0.1", count=2, interval=0.2):
-    print(reply)
-```
+::: icmpx.ping
 
 ## traceroute
 
-```py
-traceroute(target, *, max_hops=30, probes=3, timeout=1.0, size=0, resolve_dns=False) -> list[Hop]
-```
-
-Sonda cada TTL a partir de 1, `probes` vezes. Para quando o destino responde, quando uma resposta diz que o
-destino é inalcançável, ou em `max_hops`. `resolve_dns` preenche `Hop.hostname`.
-
-```python
-from icmpx import traceroute
-
-for hop in traceroute("127.0.0.1", probes=1, resolve_dns=True):
-    print(hop)
-```
+::: icmpx.traceroute
 
 ## probe
 
-```py
-probe(target, *, ttl=64, timeout=1.0, size=0) -> Reply
-```
-
-Envia um echo request em um socket aberto para essa chamada.
-
-```python
-from icmpx import probe
-
-reply = probe("127.0.0.1")
-print(reply.ok, reply.addr, reply.rtt)
-```
+::: icmpx.probe
 
 ## Reply
 
-Uma dataclass imutável. Um timeout ou um erro ICMP também é um `Reply`, não uma exceção.
-
-| Atributo  | Tipo              | Significado                                                     |
-| --------- | ----------------- | --------------------------------------------------------------- |
-| `target`  | `str`             | endereço para onde o pedido foi enviado                         |
-| `seq`     | `int`             | número de sequência                                             |
-| `addr`    | `str` ou `None`   | quem respondeu: o destino, ou um roteador no caminho            |
-| `rtt`     | `float` ou `None` | ida e volta em ms; `None` em um timeout                         |
-| `ttl`     | `int` ou `None`   | TTL do pacote de resposta                                       |
-| `type`    | `int` ou `None`   | tipo ICMP da resposta                                           |
-| `code`    | `int` ou `None`   | código ICMP da resposta                                         |
-| `ok`      | `bool`            | o próprio destino respondeu ao echo                             |
-| `timeout` | `bool`            | nada respondeu                                                  |
-| `error`   | `str` ou `None`   | `None` em um echo reply; senão `timeout` ou o nome do erro ICMP |
-
-`print(reply)` mostra uma linha como `127.0.0.1 seq=1 ttl=64 rtt=0.15 ms`.
+::: icmpx.Reply
 
 ## Hop
 
-Uma dataclass imutável para um TTL de uma rota.
-
-| Atributo   | Tipo                | Significado                            |
-| ---------- | ------------------- | -------------------------------------- |
-| `ttl`      | `int`               | o TTL sondado                          |
-| `replies`  | `tuple[Reply, ...]` | uma por pedido                         |
-| `addr`     | `str` ou `None`     | primeiro endereço que respondeu        |
-| `hostname` | `str` ou `None`     | o nome dele, com `resolve_dns=True`    |
+::: icmpx.Hop
 
 ## Stats
 
-Estatísticas sobre as respostas, em memória constante. Toda resposta com `rtt` conta como recebida.
-É imutável: `add` retorna o próximo valor.
-
-| Membro                      | Significado                        |
-| --------------------------- | ---------------------------------- |
-| `add(reply)`                | o `Stats` com essa resposta somada |
-| `sent`, `received`          | contagens                          |
-| `loss`                      | pedidos perdidos, em porcentagem   |
-| `last`, `min`, `max`, `avg` | ms, `None` sem resposta            |
-| `stdev`                     | desvio padrão populacional, ms     |
-
-```python
-from icmpx import Stats, ping
-
-stats = Stats()
-for reply in ping("127.0.0.1", count=3, interval=0.2):
-    stats = stats.add(reply)
-print(stats.sent, stats.received, stats.loss, stats.avg)
-print(stats)
-```
+::: icmpx.Stats
 
 ## resolve
 
-```py
-resolve(host: str) -> str
-```
-
-O endereço IPv4 de `host`. Levanta `socket.gaierror` quando não há nenhum.
-
-```python
-from icmpx import resolve
-
-print(resolve("localhost"))
-```
+::: icmpx.resolve
 
 ## reverse_dns
 
-```py
-reverse_dns(addr: str) -> str | None
-```
-
-O nome de um endereço, ou `None` quando não há.
-
-```python
-from icmpx import reverse_dns
-
-print(reverse_dns("127.0.0.1"))
-```
+::: icmpx.reverse_dns
 
 ## SocketPermissionError
 
-Um `PermissionError` levantado quando não dá para abrir um socket ICMP: não há socket de ping e o processo não é
-root nem tem `CAP_NET_RAW`. Veja [Permissões](permissions.md).
-
-```python
-from icmpx import SocketPermissionError, probe
-
-try:
-    print(probe("127.0.0.1"))
-except SocketPermissionError as error:
-    print(error)
-```
+::: icmpx.SocketPermissionError
 
 ## Vindo da 0.1
 
 A 0.2 substituiu os objetos da 0.1. A tabela com os nomes antigos e novos está no
-[README](https://github.com/fabiohcsouza/icmpx#migrating-from-01).
+[página de migração](migration.md).

@@ -8,6 +8,12 @@ All notable changes to this project will be documented in this file.
 
 - Examples in the docstrings of `Client`, `ping`, `traceroute`, `probe` and `Stats`, and an example scripts
   page on the site.
+- Development and migration pages on the site.
+
+### Changed
+
+- The API reference is generated from the docstrings.
+- The README is short and links to the site.
 
 ## [0.2.17] - 2026-12-27
 
