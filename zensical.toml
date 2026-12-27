@@ -16,12 +16,13 @@ exclude_docs = """
 !/getting-started.md
 !/permissions.md
 !/troubleshooting.md
-!/command-line.md
+!/cli.md
 !/terminal-ui.md
 !/desktop-ui.md
 !/api.md
-!/how-it-works.md
+!/architecture.md
 !/about.md
+!/changelog.md
 """
 nav = [
   { "Home" = "index.md" },
@@ -31,22 +32,24 @@ nav = [
     { "Permissions" = "permissions.md" },
     { "Troubleshooting" = "troubleshooting.md" },
   ] },
-  { "Tutorials" = [
-    { "Monitor several hosts" = "tutorials/monitor-hosts.md" },
-    { "Find where a route gets slow" = "tutorials/slow-route.md" },
-    { "Use results in a script" = "tutorials/script.md" },
+  { "Guides" = [
+    { "Monitor several hosts" = "guides/monitor-hosts.md" },
+    { "Find where a route gets slow" = "guides/slow-route.md" },
+    { "Use results in a script" = "guides/script.md" },
   ] },
   { "Interfaces" = [
-    { "Command line" = "command-line.md" },
+    { "Command line" = "cli.md" },
     { "Terminal UI" = "terminal-ui.md" },
     { "Desktop UI" = "desktop-ui.md" },
   ] },
   { "Reference" = [
     { "Python API" = "api.md" },
-    { "Architecture" = "how-it-works.md" },
-    { "Changelog" = "https://github.com/fabiohcsouza/icmpx/blob/main/CHANGELOG.md" },
+    { "Architecture" = "architecture.md" },
   ] },
-  { "About" = "about.md" },
+  { "Project" = [
+    { "Changelog" = "changelog.md" },
+    { "About" = "about.md" },
+  ] },
   { "GitHub" = "https://github.com/fabiohcsouza/icmpx" },
 ]
 
@@ -63,6 +66,7 @@ alternate = [
 ]
 
 [project.extra.folio]
+mermaid = "assets/js/mermaid.min.js"
 github = "fabiohcsouza/icmpx"
 pypi = "icmpx"
 links = [{ name = "Docs", href = "install/" }]

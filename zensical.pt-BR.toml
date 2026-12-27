@@ -13,22 +13,24 @@ nav = [
     { "Permissões" = "permissions.md" },
     { "Solução de problemas" = "troubleshooting.md" },
   ] },
-  { "Tutoriais" = [
-    { "Monitorar vários hosts" = "tutorials/monitor-hosts.md" },
-    { "Achar onde a rota fica lenta" = "tutorials/slow-route.md" },
-    { "Usar os resultados em um script" = "tutorials/script.md" },
+  { "Guias" = [
+    { "Monitorar vários hosts" = "guides/monitor-hosts.md" },
+    { "Achar onde a rota fica lenta" = "guides/slow-route.md" },
+    { "Usar os resultados em um script" = "guides/script.md" },
   ] },
   { "Interfaces" = [
-    { "Linha de comando" = "command-line.md" },
+    { "Linha de comando" = "cli.md" },
     { "Interface de terminal" = "terminal-ui.md" },
     { "Interface desktop" = "desktop-ui.md" },
   ] },
   { "Referência" = [
     { "API Python" = "api.md" },
-    { "Arquitetura" = "how-it-works.md" },
-    { "Changelog" = "https://github.com/fabiohcsouza/icmpx/blob/main/CHANGELOG.md" },
+    { "Arquitetura" = "architecture.md" },
   ] },
-  { "Sobre" = "about.md" },
+  { "Projeto" = [
+    { "Changelog" = "changelog.md" },
+    { "Sobre" = "about.md" },
+  ] },
   { "GitHub" = "https://github.com/fabiohcsouza/icmpx" },
 ]
 
@@ -45,6 +47,7 @@ alternate = [
 ]
 
 [project.extra.folio]
+mermaid = "assets/js/mermaid.min.js"
 github = "fabiohcsouza/icmpx"
 pypi = "icmpx"
 links = [{ name = "Documentação", href = "install/" }]
