@@ -28,6 +28,7 @@ nav = [
     { "Arquitetura" = "how-it-works.md" },
     { "Changelog" = "https://github.com/fabiohcsouza/icmpx/blob/main/CHANGELOG.md" },
   ] },
+  { "Sobre" = "about.md" },
   { "GitHub" = "https://github.com/fabiohcsouza/icmpx" },
 ]
 

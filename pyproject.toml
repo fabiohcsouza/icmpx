@@ -32,6 +32,7 @@ desktop = ["pyardor>=0.0.59; python_version >= '3.14'"]
 icmpx = "icmpx.__main__:main"
 
 [project.urls]
+"Documentation" = "https://fabiohcsouza.github.io/icmpx/"
 "Changelog" = "https://github.com/fabiohcsouza/icmpx/blob/main/CHANGELOG.md"
 "Source" = "https://github.com/fabiohcsouza/icmpx"
 "Tracker" = "https://github.com/fabiohcsouza/icmpx/issues"

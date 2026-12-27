@@ -19,6 +19,13 @@ Uma classe, `Client`, envia os echo requests ICMP e espera as respostas. As fun�
 
 `import icmpx` carrega só a biblioteca.
 
+```text
+seu script            --+
+linha de comando      --+
+interface de terminal --+--> Client --+--> socket ICMP (Linux, macOS)
+interface desktop     --+             +--> API ICMP do Windows
+```
+
 ## Um pedido
 
 Um pedido (probe) é um echo request e a resposta dele. Ping, traceroute e MTR são feitos deles.
@@ -50,6 +57,12 @@ revela o endereço dele. O traceroute envia pedidos com TTL 1, 2, 3 e assim por 
 Ele termina quando o destino responde, quando uma resposta diz que o destino é inalcançável, ou em
 `max_hops`. O MTR repete esse caminho, um pedido por salto em cada rodada, e mantém um `Stats` por salto.
 `Stats` guarda só contadores e somas, então uma execução longa usa a mesma memória.
+
+```text
+Client -- TTL 1 --> router 1     time exceeded
+Client -- TTL 2 --> router 2     time exceeded
+Client -- TTL 3 --> destino      echo reply
+```
 
 ## As duas interfaces
 

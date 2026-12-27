@@ -21,6 +21,7 @@ exclude_docs = """
 !/desktop-ui.md
 !/api.md
 !/how-it-works.md
+!/about.md
 """
 nav = [
   { "Home" = "index.md" },
@@ -45,6 +46,7 @@ nav = [
     { "Architecture" = "how-it-works.md" },
     { "Changelog" = "https://github.com/fabiohcsouza/icmpx/blob/main/CHANGELOG.md" },
   ] },
+  { "About" = "about.md" },
   { "GitHub" = "https://github.com/fabiohcsouza/icmpx" },
 ]
 

@@ -1,18 +1,29 @@
-# icmpx
-
-Ping e traceroute ICMP em Python para Linux, Windows e macOS, com linha de comando, interface de terminal e interface desktop.
-
-=== "uv"
-
-    ```bash
-    uv add icmpx
-    ```
-
-=== "pip"
-
-    ```bash
-    pip install icmpx
-    ```
+---
+title: Início
+description: "Ping e traceroute ICMP em Python para Linux, Windows e macOS, com linha de comando, interface de terminal e interface desktop."
+template: home.html
+home:
+  buttons:
+    - { label: "Começar", href: getting-started/ }
+    - { label: "Instalação", href: install/ }
+    - { label: GitHub, href: "https://github.com/fabiohcsouza/icmpx" }
+  terminal:
+    - "$ uvx icmpx ping 127.0.0.1 -c 3"
+    - "127.0.0.1 seq=1 ttl=64 rtt=0.18 ms"
+    - "127.0.0.1 seq=2 ttl=64 rtt=0.13 ms"
+    - "127.0.0.1 seq=3 ttl=64 rtt=0.15 ms"
+  highlights_title: "O que faz"
+  highlights:
+    - { icon: lucide/code, title: "Biblioteca Python", text: "ping, traceroute e probe devolvem resultados tipados; um Client reusa o socket." }
+    - { icon: lucide/terminal, title: "Linha de comando", text: "icmpx ping, trace e mtr, com saída simples quando vai para um pipe." }
+    - { icon: lucide/square-terminal, title: "Interface de terminal", text: "Ping, traceroute e MTR em abas que rodam lado a lado, com gráficos." }
+    - { icon: lucide/monitor, title: "Interface desktop", text: "As mesmas ferramentas em uma janela. Precisa de Python 3.14." }
+    - { icon: lucide/laptop, title: "Linux, Windows, macOS", text: "No Windows não é preciso ser administrador." }
+    - { icon: lucide/history, title: "Histórico", text: "Configurações, tema e execuções recentes ficam guardados." }
+  install:
+    - { label: uv, command: uv add icmpx }
+    - { label: pip, command: pip install icmpx }
+---
 
 ## Exemplo
 
