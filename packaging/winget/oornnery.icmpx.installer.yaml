@@ -1,18 +1,18 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
 PackageIdentifier: oornnery.icmpx
-PackageVersion: 0.2.15
+PackageVersion: 0.2.16
 InstallerType: wix
 UpgradeBehavior: install
 ReleaseDate: 2026-12-27
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/fabiohcsouza/icmpx/releases/download/v0.2.15/icmpx-0.2.15-x86_64.msi
-    InstallerSha256: 20412AB57D821DDE4E464D0EDB31CEC23D42AFB3343C943D1BB98C5A8DD8843A
-    ProductCode: '{292F5079-765C-42CF-9001-373D9D20F099}'
+    InstallerUrl: https://github.com/fabiohcsouza/icmpx/releases/download/v0.2.16/icmpx-0.2.16-x86_64.msi
+    InstallerSha256: 8DBD875161E7FD7E4594BCD09897E412C8166DBB9FD89424D48537E629EF9A30
+    ProductCode: '{063D7CE8-6797-4794-BABD-EBF35E242709}'
     AppsAndFeaturesEntries:
       - DisplayName: icmpx
         Publisher: oornnery
-        ProductCode: '{292F5079-765C-42CF-9001-373D9D20F099}'
+        ProductCode: '{063D7CE8-6797-4794-BABD-EBF35E242709}'
         UpgradeCode: '{1AC6EFF4-24F3-4E59-AB7A-439F6AEABA9C}'
 ManifestType: installer
 ManifestVersion: 1.28.0
