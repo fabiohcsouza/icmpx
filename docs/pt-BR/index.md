@@ -8,10 +8,18 @@ home:
     - { label: "Instalação", href: install/ }
     - { label: GitHub, href: "https://github.com/fabiohcsouza/icmpx" }
   terminal:
-    - "$ uvx icmpx ping 127.0.0.1 -c 3"
-    - "127.0.0.1 seq=1 ttl=64 rtt=0.18 ms"
-    - "127.0.0.1 seq=2 ttl=64 rtt=0.13 ms"
-    - "127.0.0.1 seq=3 ttl=64 rtt=0.15 ms"
+    - "$ uvx icmpx ping 127.0.0.1 -c 8"
+    - "127.0.0.1 seq=1 ttl=64 rtt=0.50 ms"
+    - "127.0.0.1 seq=2 ttl=64 rtt=0.19 ms"
+    - "127.0.0.1 seq=3 ttl=64 rtt=0.19 ms"
+    - "127.0.0.1 seq=4 ttl=64 rtt=0.18 ms"
+    - "127.0.0.1 seq=5 ttl=64 rtt=0.23 ms"
+    - "127.0.0.1 seq=6 ttl=64 rtt=0.20 ms"
+    - "127.0.0.1 seq=7 ttl=64 rtt=0.17 ms"
+    - "127.0.0.1 seq=8 ttl=64 rtt=0.16 ms"
+    - "Trend  █▄▄▃▄▄▃▃"
+    - "8 sent, 8 received, 0% loss,"
+    - "min/avg/max/stdev = 0.16/0.23/0.50/0.10 ms"
   highlights_title: "O que faz"
   highlights:
     - { icon: lucide/code, title: "Biblioteca Python", text: "ping, traceroute e probe devolvem resultados tipados; um Client reusa o socket." }
