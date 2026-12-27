@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.2.16] - 2026-12-27
+
 ### Added
 
 - Terminal UI: an `ascii` icon style, which draws the sidebar, the header, the status marks and the chart legend
@@ -15,6 +17,8 @@ All notable changes to this project will be documented in this file.
   `box` (#55).
 - `icmpx trace` and `icmpx mtr` in a terminal follow the theme, spinner and table lines saved in the terminal UI,
   and `icmpx ping` draws its trend in the color of the theme (#55).
+- Documentation site at <https://fabiohcsouza.github.io/icmpx/>, linked from the READMEs and the package metadata.
+- The downloads carry `pyardor` 0.0.64.
 - Python API: docstrings on `reverse_dns`, `Client.close`, `Hop.addr`, `Reply.timeout`, `Stats.add` and
   `Stats.avg`; the scripts in `examples/` take the host as an argument (#48).
 
