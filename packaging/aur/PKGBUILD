@@ -1,5 +1,6 @@
 # Maintainer: fabiohcsouza <https://github.com/fabiohcsouza>
 # Installs the portable folder of the GitHub release; nothing is built here.
+# The release workflow runs update.sh, which sets the version and the checksums.
 pkgname=icmpx-bin
 pkgver=0.2.18
 pkgrel=1

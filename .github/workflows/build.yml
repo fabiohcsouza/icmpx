@@ -83,3 +83,20 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes icmpx-*
+      # the README installs the PKGBUILD from dev; a pre-release tag is not a valid pkgver
+      - uses: actions/checkout@v7
+        if: "!contains(github.ref_name, '-')"
+        with:
+          ref: dev
+          path: dev
+          fetch-depth: 0
+      - name: Point the PKGBUILD at this release
+        if: "!contains(github.ref_name, '-')"
+        run: |
+          dev/packaging/aur/update.sh "${GITHUB_REF_NAME#v}" icmpx-*-linux-x86_64.tar.gz
+          git -C dev diff --quiet && exit 0
+          git -C dev config user.name "github-actions[bot]"
+          git -C dev config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C dev commit -am "chore: PKGBUILD for ${GITHUB_REF_NAME#v}"
+          git -C dev pull --rebase
+          git -C dev push
