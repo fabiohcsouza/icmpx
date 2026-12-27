@@ -86,6 +86,54 @@ A rota repetidas vezes, com perda e latência por salto. Com pipe, sai a tabela 
      1  127.0.0.1     0%     3    0.2    0.2    0.2    0.2    0.0
     ```
 
+## Usos do dia a dia
+
+O host está no ar? O status de saída responde, então a saída pode sumir.
+
+```bash
+icmpx ping 1.1.1.1 -c 1 > /dev/null && echo up || echo down
+```
+
+Um ping mais rápido, com payload maior:
+
+=== "Comando"
+
+    ```bash
+    icmpx ping 127.0.0.1 -c 4 -i 0.2 -s 56
+    ```
+
+=== "Saída"
+
+    ```text
+    127.0.0.1 seq=1 ttl=64 rtt=0.11 ms
+    127.0.0.1 seq=2 ttl=64 rtt=0.14 ms
+    127.0.0.1 seq=3 ttl=64 rtt=0.15 ms
+    127.0.0.1 seq=4 ttl=64 rtt=0.14 ms
+    4 sent, 4 received, 0% loss, min/avg/max/stdev = 0.11/0.14/0.15/0.01 ms
+    ```
+
+Um host que não responde:
+
+=== "Comando"
+
+    ```bash
+    icmpx ping 192.0.2.1 -c 2 -i 0.2 -W 0.5
+    ```
+
+=== "Saída"
+
+    ```text
+    192.0.2.1 seq=1 timeout
+    192.0.2.1 seq=2 timeout
+    2 sent, 0 received, 100% loss
+    ```
+
+Guardar o relatório de uma rota em arquivo, com 100 rodadas:
+
+```bash
+icmpx mtr 1.1.1.1 -c 100 > route.txt
+```
+
 ## Status de saída
 
 | Comando | 0 quando                       |

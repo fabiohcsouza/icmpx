@@ -31,6 +31,56 @@ A Ping tab takes up to 10 hosts, separated by spaces. Up to 9 tabs can be open.
 
     ![Terminal UI, light theme: MTR with loss and latency per hop](assets/images/tui-mtr-light.svg)
 
+## What you can do
+
+| To                               | Use                                                                   |
+| -------------------------------- | --------------------------------------------------------------------- |
+| ping up to 10 hosts side by side | a Ping tab, hosts separated by spaces                                 |
+| see the route to a host          | a Traceroute tab                                                      |
+| watch loss and latency per hop   | an MTR tab                                                            |
+| change a run                     | interval, timeout, payload, hops, probes and names in the request bar |
+| keep a target at hand            | `alt+s` pins it to the sidebar                                        |
+| run something again              | open a recent run in the sidebar                                      |
+| take the results with you        | `ctrl+s` saves `.txt`, `.csv` and `.svg`                              |
+| find any action                  | `ctrl+p`                                                              |
+| change the appearance            | `ctrl+t` for the theme, `f3` for everything else                      |
+
+## Traceroute
+
+One row per hop, with the three probes. `*` is a probe with no answer.
+
+=== "Dark"
+
+    ![Terminal UI: traceroute to www.example.com, five hops](assets/images/tui-trace-dark.svg)
+
+=== "Light"
+
+    ![Terminal UI: traceroute to www.example.com, five hops](assets/images/tui-trace-light.svg)
+
+## Command palette
+
+`ctrl+p` lists every action with its key. Type to filter, `enter` runs it.
+
+=== "Dark"
+
+    ![Terminal UI: the command palette](assets/images/tui-palette-dark.svg)
+
+=== "Light"
+
+    ![Terminal UI: the command palette](assets/images/tui-palette-light.svg)
+
+## Look
+
+`f3` changes theme, borders, tabs, inputs, table lines, spinner, icons, spacing and color depth, and the screen follows as you go.
+
+=== "Dark"
+
+    ![Terminal UI: the Look dialog](assets/images/tui-look-dark.svg)
+
+=== "Light"
+
+    ![Terminal UI: the Look dialog](assets/images/tui-look-light.svg)
+
 ## Keys
 
 | Key                     | Action                                                    |

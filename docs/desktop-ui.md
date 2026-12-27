@@ -34,6 +34,57 @@ The sidebar lists saved targets and recent runs. A click on a run shows its resu
 
     ![Desktop UI, dark theme: MTR to www.example.com](assets/images/desktop-mtr-dark.png)
 
+## What you can do
+
+| To                               | Use                                                      |
+| -------------------------------- | -------------------------------------------------------- |
+| ping up to 10 hosts side by side | a Ping tab, hosts separated by spaces                    |
+| see the route to a host          | a Traceroute tab                                         |
+| watch loss and latency per hop   | an MTR tab                                               |
+| change a run                     | the options button next to the target                    |
+| compare two runs                 | drag a tab to the side to split the window               |
+| keep a target at hand            | File, Save target                                        |
+| see an old run                   | click it under Recent                                    |
+| take the results with you        | File: Export results as CSV, Save chart or window as PNG |
+| find any action                  | `Ctrl+K`                                                 |
+| change the appearance            | the theme button and the palette button of the header    |
+
+## Traceroute
+
+One row per hop, with the name and the three probes. `*` is a probe with no answer.
+
+=== "Light"
+
+    ![Desktop UI: traceroute to www.example.com, five hops](assets/images/desktop-trace-light.png)
+
+=== "Dark"
+
+    ![Desktop UI: traceroute to www.example.com, five hops](assets/images/desktop-trace-dark.png)
+
+## Command palette
+
+`Ctrl+K` finds open tabs, recent runs and every menu command.
+
+=== "Light"
+
+    ![Desktop UI: the command palette](assets/images/desktop-palette-light.png)
+
+=== "Dark"
+
+    ![Desktop UI: the command palette](assets/images/desktop-palette-dark.png)
+
+## Settings
+
+What a new tab starts with: timeout, payload, interval, hops, probes per hop, host names and theme.
+
+=== "Light"
+
+    ![Desktop UI: the settings dialog](assets/images/desktop-settings-light.png)
+
+=== "Dark"
+
+    ![Desktop UI: the settings dialog](assets/images/desktop-settings-dark.png)
+
 ## Keys
 
 | Key           | Action                        |

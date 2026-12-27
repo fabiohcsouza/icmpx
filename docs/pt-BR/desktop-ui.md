@@ -36,6 +36,57 @@ resultados de novo.
 
     ![Interface desktop, tema escuro: MTR até www.example.com](assets/images/desktop-mtr-dark.png)
 
+## O que dá para fazer
+
+| Para                                   | Use                                                   |
+| -------------------------------------- | ----------------------------------------------------- |
+| fazer ping em até 10 hosts lado a lado | uma aba Ping, hosts separados por espaço              |
+| ver a rota até um host                 | uma aba Traceroute                                    |
+| acompanhar perda e latência por salto  | uma aba MTR                                           |
+| mudar uma execução                     | o botão de opções ao lado do alvo                     |
+| comparar duas execuções                | arraste uma aba para o lado e divida a janela         |
+| deixar um alvo à mão                   | File, Save target                                     |
+| ver uma execução antiga                | clique nela em Recent                                 |
+| levar os resultados                    | File: Export results as CSV, gráfico ou janela em PNG |
+| achar qualquer ação                    | `Ctrl+K`                                              |
+| mudar a aparência                      | o botão de tema e o de paleta no topo                 |
+
+## Traceroute
+
+Uma linha por salto, com o nome e as três sondas. `*` é uma sonda sem resposta.
+
+=== "Claro"
+
+    ![Interface desktop: traceroute até www.example.com, cinco saltos](assets/images/desktop-trace-light.png)
+
+=== "Escuro"
+
+    ![Interface desktop: traceroute até www.example.com, cinco saltos](assets/images/desktop-trace-dark.png)
+
+## Paleta de comandos
+
+`Ctrl+K` acha abas abertas, execuções recentes e todos os comandos dos menus.
+
+=== "Claro"
+
+    ![Interface desktop: a paleta de comandos](assets/images/desktop-palette-light.png)
+
+=== "Escuro"
+
+    ![Interface desktop: a paleta de comandos](assets/images/desktop-palette-dark.png)
+
+## Ajustes
+
+Com o que uma aba nova começa: timeout, payload, intervalo, saltos, sondas por salto, nomes dos hosts e tema.
+
+=== "Claro"
+
+    ![Interface desktop: os ajustes](assets/images/desktop-settings-light.png)
+
+=== "Escuro"
+
+    ![Interface desktop: os ajustes](assets/images/desktop-settings-dark.png)
+
 ## Teclas
 
 | Tecla         | Ação                                  |

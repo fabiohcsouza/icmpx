@@ -31,6 +31,56 @@ Uma aba de Ping aceita até 10 hosts, separados por espaços. Dá para ter até 
 
     ![Interface de terminal, tema claro: MTR com perda e latência por salto](assets/images/tui-mtr-light.svg)
 
+## O que dá para fazer
+
+| Para                                   | Use                                                                  |
+| -------------------------------------- | -------------------------------------------------------------------- |
+| fazer ping em até 10 hosts lado a lado | uma aba Ping, hosts separados por espaço                             |
+| ver a rota até um host                 | uma aba Traceroute                                                   |
+| acompanhar perda e latência por salto  | uma aba MTR                                                          |
+| mudar uma execução                     | intervalo, timeout, payload, saltos, sondas e nomes na barra de cima |
+| deixar um alvo à mão                   | `alt+s` fixa na barra lateral                                        |
+| rodar de novo                          | abra uma execução recente na barra lateral                           |
+| levar os resultados                    | `ctrl+s` salva `.txt`, `.csv` e `.svg`                               |
+| achar qualquer ação                    | `ctrl+p`                                                             |
+| mudar a aparência                      | `ctrl+t` para o tema, `f3` para o resto                              |
+
+## Traceroute
+
+Uma linha por salto, com as três sondas. `*` é uma sonda sem resposta.
+
+=== "Escuro"
+
+    ![Interface de terminal: traceroute até www.example.com, cinco saltos](assets/images/tui-trace-dark.svg)
+
+=== "Claro"
+
+    ![Interface de terminal: traceroute até www.example.com, cinco saltos](assets/images/tui-trace-light.svg)
+
+## Paleta de comandos
+
+`ctrl+p` lista todas as ações com a tecla de cada uma. Digite para filtrar, `enter` executa.
+
+=== "Escuro"
+
+    ![Interface de terminal: a paleta de comandos](assets/images/tui-palette-dark.svg)
+
+=== "Claro"
+
+    ![Interface de terminal: a paleta de comandos](assets/images/tui-palette-light.svg)
+
+## Aparência
+
+`f3` muda tema, bordas, abas, campos, linhas da tabela, spinner, ícones, espaçamento e cores, e a tela acompanha.
+
+=== "Escuro"
+
+    ![Interface de terminal: a janela Look](assets/images/tui-look-dark.svg)
+
+=== "Claro"
+
+    ![Interface de terminal: a janela Look](assets/images/tui-look-light.svg)
+
 ## Teclas
 
 | Tecla                   | Ação                                                             |
