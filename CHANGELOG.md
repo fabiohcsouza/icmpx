@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Examples in the docstrings of `Client`, `ping`, `traceroute`, `probe` and `Stats`, and an example scripts
+  page on the site.
+
 ## [0.2.17] - 2026-12-27
 
 ### Added

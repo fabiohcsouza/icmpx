@@ -95,6 +95,15 @@ class Stats:
     """Running statistics over replies, in constant memory. Any answer with an rtt counts as received.
 
     Immutable: `add` returns the next value, so `stats = stats.add(reply)`.
+
+    ```python
+    from icmpx import Stats, ping
+
+    stats = Stats()
+    for reply in ping("127.0.0.1", count=3):
+        stats = stats.add(reply)
+    print(stats)
+    ```
     """
 
     sent: int = 0

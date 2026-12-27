@@ -17,6 +17,7 @@ nav = [
     { "Monitorar vários hosts" = "guides/monitor-hosts.md" },
     { "Achar onde a rota fica lenta" = "guides/slow-route.md" },
     { "Usar os resultados em um script" = "guides/script.md" },
+    { "Scripts de exemplo" = "examples.md" },
   ] },
   { "Referência" = [
     { "API Python" = "api.md" },

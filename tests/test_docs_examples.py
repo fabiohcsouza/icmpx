@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import os
 import re
 import runpy
@@ -18,6 +19,11 @@ EXAMPLES = [
     pytest.param(textwrap.dedent(match[2]), id=f"{page.relative_to(DOCS).as_posix()}-{n}")
     for page in sorted(DOCS.rglob("*.md"))
     for n, match in enumerate(FENCE.finditer(page.read_text(encoding="utf-8")), 1)
+    if page.name != "examples.md"  # its blocks are the files of examples/, checked and run below
+] + [
+    pytest.param(textwrap.dedent(match[2]), id=f"docstring-{name}")
+    for name in icmpx.__all__
+    for match in FENCE.finditer(inspect.getdoc(getattr(icmpx, name)) or "")
 ]
 
 
@@ -60,6 +66,13 @@ def test_example_runs(code: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 
 
 EXAMPLES_DIR = Path(__file__).parent.parent / "examples"
+SCRIPT_BLOCK = re.compile(r'^```python title="examples/([a-z]+\.py)"\n(.*?)^```$', re.MULTILINE | re.DOTALL)
+
+
+@pytest.mark.parametrize("language", ["", "pt-BR"])
+def test_the_examples_page_shows_the_files_as_they_are(language: str) -> None:
+    shown = dict(SCRIPT_BLOCK.findall((DOCS / language / "examples.md").read_text(encoding="utf-8")))
+    assert shown == {path.name: path.read_text(encoding="utf-8") for path in EXAMPLES_DIR.glob("*.py")}
 
 
 @pytest.mark.usefixtures("icmp_socket")
