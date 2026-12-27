@@ -888,7 +888,7 @@ wheels = [
 
 [[package]]
 name = "pyardor"
-version = "0.0.66"
+version = "0.0.67"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyside6", marker = "sys_platform == 'linux'" },
@@ -896,9 +896,9 @@ dependencies = [
     { name = "qtpy", marker = "sys_platform == 'linux'" },
     { name = "tzdata", marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/35/a2/c46f29c7bb4d965d6273c718dfa153bfdd3e97028dab13ddcb50afc8bd7d/pyardor-0.0.66.tar.gz", hash = "sha256:f74cb80a39499caca70a99de242c2b88a18ab19b91fecdb14e1c8a2480c12c42", size = 3162447, upload-time = "2026-12-27T20:51:33.99Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/46/24/b691b7ea4513950974b18b64b27066bc2ef935817c1c6eeef36f9a15a468/pyardor-0.0.67.tar.gz", hash = "sha256:41f9e9f4fa3211be5cacb773e42df9b8f8ca048813913468666e42b8eb8164db", size = 3163417, upload-time = "2026-12-27T21:34:45.239Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0b/e5/ea84ca152e7988b3de0b36953ed3526c23935ac876e2fde830bcff0f125c/pyardor-0.0.66-py3-none-any.whl", hash = "sha256:32a2e920cb6c2bb45ce22b8d8a323346d83d1c9b376b0ac7fee4f2f310206810", size = 3357448, upload-time = "2026-12-27T20:51:31.899Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/73/2b6f1121d3c56aad832b4f1dbce75a47fb3b25c2bfc4a522c75275fc28ce/pyardor-0.0.67-py3-none-any.whl", hash = "sha256:5e2a4b1b7de617feab45a2f9c41d8e622cab0ab5ff14ee4dc4c382bb4a941e61", size = 3358419, upload-time = "2026-12-27T21:34:43.677Z" },
 ]
 
 [[package]]
