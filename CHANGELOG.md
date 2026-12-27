@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.2.15] - 2026-12-27
+
+### Changed
+
+- The copyright in `LICENSE` is in the name of Fabio Souza. The license is still MIT.
+- The downloads carry `pyardor` 0.0.62.
+
 ## [0.2.14] - 2026-12-26
 
 ### Changed
