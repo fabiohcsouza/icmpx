@@ -114,10 +114,12 @@ exclude_dirs = ["tests", ".venv"]
 
 [tool.taskipy.tasks]
 fmt = "ruff format . && ruff check . --fix && rumdl fmt ."
-lint = "ruff format --check . && ruff check . && rumdl check ."
+lint = "task images && ruff format --check . && ruff check . && rumdl check ."
 type = "ty check"
 sec = "bandit -q -r icmpx && pip-audit"
 test = "pytest"
 check = "task lint && task type && task sec && task test"
+# The Portuguese pages read their images from their own folder: zensical and rumdl only look there.
+images = "cp -r docs/assets docs/pt-BR/"
 # The documentation site: English into site/, Portuguese into site/pt-BR. Needs --group docs.
-docs = "cp -r docs/assets docs/pt-BR/ && zensical build --clean --strict && zensical build --clean --strict -f zensical.pt-BR.toml"
+docs = "task images && zensical build --clean --strict && zensical build --clean --strict -f zensical.pt-BR.toml"
