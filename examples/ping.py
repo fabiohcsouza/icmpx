@@ -1,11 +1,15 @@
+"""Ping one host and print each reply."""
+
+import sys
+
 from icmpx import Client
 
 
-def main() -> None:
+def main(host: str) -> None:
     with Client() as client:
-        for reply in client.ping("1.1.1.1", count=3):
+        for reply in client.ping(host, count=3):
             print(reply)
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "1.1.1.1")

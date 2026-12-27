@@ -15,6 +15,8 @@ All notable changes to this project will be documented in this file.
   `box` (#55).
 - `icmpx trace` and `icmpx mtr` in a terminal follow the theme, spinner and table lines saved in the terminal UI,
   and `icmpx ping` draws its trend in the color of the theme (#55).
+- Python API: docstrings on `reverse_dns`, `Client.close`, `Hop.addr`, `Reply.timeout`, `Stats.add` and
+  `Stats.avg`; the scripts in `examples/` take the host as an argument (#48).
 
 ### Fixed
 

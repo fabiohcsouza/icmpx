@@ -231,6 +231,8 @@ Scripts prontos em [`examples/`](examples):
 | [`monitor.py`](examples/monitor.py)       | vários hosts em laço, com `Stats` por host no Ctrl+C |
 
 ```bash
+uv run python examples/ping.py 1.1.1.1
+uv run python examples/traceroute.py 1.1.1.1
 uv run python examples/monitor.py 1.1.1.1 8.8.8.8
 ```
 

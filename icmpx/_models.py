@@ -49,6 +49,7 @@ class Reply:
 
     @property
     def timeout(self) -> bool:
+        """True when nothing answered in time."""
         return self.type is None
 
     @property
@@ -79,6 +80,7 @@ class Hop:
 
     @property
     def addr(self) -> str | None:
+        """The address that answered this hop, or None when none did."""
         return next((r.addr for r in self.replies if r.addr is not None), None)
 
     @override
@@ -104,6 +106,7 @@ class Stats:
     _squares: float = 0.0
 
     def add(self, reply: Reply) -> Stats:
+        """A new value with `reply` counted; a reply without an rtt is sent but not received."""
         rtt = reply.rtt
         if rtt is None:
             return replace(self, sent=self.sent + 1)
@@ -124,6 +127,7 @@ class Stats:
 
     @property
     def avg(self) -> float | None:
+        """Mean of the received rtts in milliseconds, or None when none was received."""
         return self._sum / self.received if self.received else None
 
     @property

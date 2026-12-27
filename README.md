@@ -227,6 +227,8 @@ Runnable scripts in [`examples/`](https://github.com/fabiohcsouza/icmpx/tree/mai
 | [`monitor.py`](https://github.com/fabiohcsouza/icmpx/blob/main/examples/monitor.py)       | several hosts in a loop, with `Stats` per host on Ctrl+C |
 
 ```bash
+uv run python examples/ping.py 1.1.1.1
+uv run python examples/traceroute.py 1.1.1.1
 uv run python examples/monitor.py 1.1.1.1 8.8.8.8
 ```
 

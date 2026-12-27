@@ -65,6 +65,7 @@ def resolve(host: str) -> str:
 
 
 def reverse_dns(addr: str) -> str | None:
+    """The host name of `addr`, or None when it has none."""
     try:
         return socket.gethostbyaddr(addr)[0]
     except OSError:
@@ -194,6 +195,7 @@ class Client:
         self.close()
 
     def close(self) -> None:
+        """Close the socket, and the Windows handle; the next request opens it again."""
         if self._sock is not None:
             self._sock.close()
             self._sock = None
