@@ -21,7 +21,7 @@ from ardor import (
 
 from .state import CHARTS, MAX_SESSIONS, THEMES, TOOLS, Icmp, entry_key
 
-PROJECT_URL = "https://github.com/oornnery/icmpx"
+PROJECT_URL = "https://github.com/fabiohcsouza/icmpx"
 
 PALETTE_KEY = "ctrl+k"
 TOGGLE_KEY = "s"

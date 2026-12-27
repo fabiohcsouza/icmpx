@@ -1,23 +1,23 @@
 # icmpx
 
-[![lint](https://img.shields.io/github/actions/workflow/status/oornnery/icmpx/lint.yml?branch=main&label=lint)](https://github.com/oornnery/icmpx/actions/workflows/lint.yml)
-[![test](https://img.shields.io/github/actions/workflow/status/oornnery/icmpx/test.yml?branch=main&label=test)](https://github.com/oornnery/icmpx/actions/workflows/test.yml)
-[![release](https://img.shields.io/github/v/release/oornnery/icmpx)](https://github.com/oornnery/icmpx/releases/latest)
+[![lint](https://img.shields.io/github/actions/workflow/status/fabiohcsouza/icmpx/lint.yml?branch=main&label=lint)](https://github.com/fabiohcsouza/icmpx/actions/workflows/lint.yml)
+[![test](https://img.shields.io/github/actions/workflow/status/fabiohcsouza/icmpx/test.yml?branch=main&label=test)](https://github.com/fabiohcsouza/icmpx/actions/workflows/test.yml)
+[![release](https://img.shields.io/github/v/release/fabiohcsouza/icmpx)](https://github.com/fabiohcsouza/icmpx/releases/latest)
 [![PyPI](https://img.shields.io/pypi/v/icmpx)](https://pypi.org/project/icmpx/)
 [![Python](https://img.shields.io/pypi/pyversions/icmpx)](https://pypi.org/project/icmpx/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/icmpx)](https://pypistats.org/packages/icmpx)
 [![Total PyPI downloads](https://static.pepy.tech/badge/icmpx)](https://pepy.tech/project/icmpx)
-[![GitHub downloads](https://img.shields.io/github/downloads/oornnery/icmpx/total)](https://github.com/oornnery/icmpx/releases)
-[![license](https://img.shields.io/github/license/oornnery/icmpx)](https://github.com/oornnery/icmpx/blob/main/LICENSE)
+[![GitHub downloads](https://img.shields.io/github/downloads/fabiohcsouza/icmpx/total)](https://github.com/fabiohcsouza/icmpx/releases)
+[![license](https://img.shields.io/github/license/fabiohcsouza/icmpx)](https://github.com/fabiohcsouza/icmpx/blob/main/LICENSE)
 
 Ping e traceroute ICMP para Python no Linux, Windows e macOS. Funções simples para scripts, um `Client`
 para laços de medição, e uma linha de comando com interface de terminal e interface desktop.
 
 [English](README.md) · [Arquitetura](docs/architecture-PT-BR.md)
 
-![A interface desktop no tema escuro, depois de um ping](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/gui.png)
+![A interface desktop no tema escuro, depois de um ping](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/gui.png)
 
-![A interface de terminal depois de um ping](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/tui.svg)
+![A interface de terminal depois de um ping](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/tui.svg)
 
 ## Rodar sem instalar
 
@@ -56,14 +56,14 @@ winget install oornnery.icmpx
 No Arch Linux, com o makepkg (`icmpx` é a interface de terminal e a linha de comando; `icmpx-gui`, a interface desktop):
 
 ```bash
-curl -fsSL --create-dirs -o ~/icmpx-bin/PKGBUILD https://raw.githubusercontent.com/oornnery/icmpx/dev/packaging/aur/PKGBUILD
+curl -fsSL --create-dirs -o ~/icmpx-bin/PKGBUILD https://raw.githubusercontent.com/fabiohcsouza/icmpx/dev/packaging/aur/PKGBUILD
 ```
 
 ```bash
 makepkg -si -D ~/icmpx-bin
 ```
 
-A [última release](https://github.com/oornnery/icmpx/releases/latest) tem versões de 64 bits com tudo dentro,
+A [última release](https://github.com/fabiohcsouza/icmpx/releases/latest) tem versões de 64 bits com tudo dentro,
 inclusive a interface desktop:
 
 | Sistema | Arquivo     | Como usar                                                                                           |
@@ -133,11 +133,11 @@ segundos, `-m` número máximo de saltos, `-n` não resolve nomes por DNS revers
 
 Um ping:
 
-![icmpx ping: uma linha por resposta e a tendência embaixo](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/cli-ping.svg)
+![icmpx ping: uma linha por resposta e a tendência embaixo](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/cli-ping.svg)
 
 Um trace:
 
-![A tabela do icmpx trace abaixo do prompt](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/cli-trace.svg)
+![A tabela do icmpx trace abaixo do prompt](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/cli-trace.svg)
 
 O mesmo trace com a saída redirecionada:
 
@@ -152,7 +152,7 @@ $ icmpx trace www.example.com | cat
 
 Um MTR enquanto roda:
 
-![A tabela do icmpx mtr abaixo do prompt](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/cli-mtr.svg)
+![A tabela do icmpx mtr abaixo do prompt](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/cli-mtr.svg)
 
 ## Interface de terminal
 
@@ -209,13 +209,13 @@ e histórico ficam guardados entre execuções. Feita com [ardor](https://pypi.o
 
 O escuro é o visual padrão das duas interfaces.
 
-| Desktop, tema claro                                                                                          | Desktop, configurações                                                                                              |
-| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| ![Interface desktop no tema claro](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/gui-light.png) | ![Diálogo de configurações do desktop](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/gui-settings.png) |
+| Desktop, tema claro                                                                                              | Desktop, configurações                                                                                                  |
+| ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| ![Interface desktop no tema claro](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/gui-light.png) | ![Diálogo de configurações do desktop](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/gui-settings.png) |
 
-| Terminal, `catppuccin-latte` (claro)                                                                             | Terminal, `gruvbox`                                                                                                  |
-| ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| ![Interface de terminal em tema claro](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/tui-light.svg) | ![Interface de terminal no tema gruvbox](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/tui-gruvbox.svg) |
+| Terminal, `catppuccin-latte` (claro)                                                                                 | Terminal, `gruvbox`                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Interface de terminal em tema claro](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/tui-light.svg) | ![Interface de terminal no tema gruvbox](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/tui-gruvbox.svg) |
 
 A interface de terminal traz 13 temas (`ctrl+t`): tokyo-night, catppuccin-mocha, gruvbox, nord, light,
 rose-pine, dracula, kanagawa, everforest, solarized-dark, solarized-light, catppuccin-latte e one-dark.
@@ -292,4 +292,4 @@ A 0.2 substitui os objetos da 0.1. Nada da 0.1 foi mantido como alias.
 
 ## Licença
 
-MIT. Veja [LICENSE](https://github.com/oornnery/icmpx/blob/main/LICENSE).
+MIT. Veja [LICENSE](https://github.com/fabiohcsouza/icmpx/blob/main/LICENSE).

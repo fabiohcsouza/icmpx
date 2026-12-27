@@ -1,14 +1,14 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.28.0.schema.json
 PackageIdentifier: oornnery.icmpx
-PackageVersion: 0.2.12
+PackageVersion: 0.2.13
 PackageLocale: en-US
 Publisher: oornnery
-PublisherUrl: https://github.com/oornnery
-PublisherSupportUrl: https://github.com/oornnery/icmpx/issues
+PublisherUrl: https://github.com/fabiohcsouza
+PublisherSupportUrl: https://github.com/fabiohcsouza/icmpx/issues
 PackageName: icmpx
-PackageUrl: https://github.com/oornnery/icmpx
+PackageUrl: https://github.com/fabiohcsouza/icmpx
 License: MIT
-LicenseUrl: https://github.com/oornnery/icmpx/blob/main/LICENSE
+LicenseUrl: https://github.com/fabiohcsouza/icmpx/blob/main/LICENSE
 ShortDescription: ICMP ping, traceroute and MTR with a desktop UI
 Moniker: icmpx
 Tags:
@@ -17,6 +17,6 @@ Tags:
   - network
   - ping
   - traceroute
-ReleaseNotesUrl: https://github.com/oornnery/icmpx/releases/tag/v0.2.12
+ReleaseNotesUrl: https://github.com/fabiohcsouza/icmpx/releases/tag/v0.2.13
 ManifestType: defaultLocale
 ManifestVersion: 1.28.0

@@ -48,6 +48,11 @@ def _ms(value: float | None) -> str:
     return "--" if value is None else f"{value:.1f} ms"
 
 
+def chart_ms(value: float) -> str:
+    # a fast network has axis steps of 0.02 ms: one decimal would repeat 0.0
+    return f"{value:.2g} ms" if 0 < value < 1 else _ms(value)
+
+
 def _stats_row(name: str, s: Stats) -> dict[str, Any]:
     return {
         "name": name,
@@ -271,7 +276,13 @@ def ping_results(x: Session):
     last = max(st.sent for _, _, st in x.rows)
     labels = range(last - len(x.history) + 1, last + 1)
     yield LineChart(
-        series, labels=labels, legend=len(series) > 1, aspect=CHART_ASPECT, label="Latency (ms)", key=f"chart-{x.id}"
+        series,
+        labels=labels,
+        legend=len(series) > 1,
+        aspect=CHART_ASPECT,
+        format=chart_ms,
+        label="Latency (ms)",
+        key=f"chart-{x.id}",
     )
     rows = tuple({**_stats_row(host, st), "addr": addr or "cannot resolve"} for host, addr, st in x.rows)
     columns = [
@@ -301,7 +312,7 @@ def trace_results(x: Session):
 def mtr_results(x: Session):
     # a hop that never answered has no average: no bar
     bars = [(ttl, st.avg) for ttl, _, _, st in x.rows]
-    yield BarChart(bars, aspect=CHART_ASPECT, label="Average per hop (ms)", key=f"chart-{x.id}")
+    yield BarChart(bars, aspect=CHART_ASPECT, format=chart_ms, label="Average per hop (ms)", key=f"chart-{x.id}")
     rows = tuple({"ttl": ttl, **_stats_row(addr, st), "host": host} for ttl, addr, host, st in x.rows)
     columns = [
         TableColumn("ttl", "Hop", width=56, align="right"),

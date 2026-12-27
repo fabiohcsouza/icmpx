@@ -400,7 +400,7 @@ wheels = [
 
 [[package]]
 name = "icmpx"
-version = "0.2.13"
+version = "0.2.14"
 source = { editable = "." }
 dependencies = [
     { name = "tuitela" },
@@ -425,7 +425,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "pyardor", marker = "python_full_version >= '3.14' and extra == 'desktop'", specifier = ">=0.0.55" },
+    { name = "pyardor", marker = "python_full_version >= '3.14' and extra == 'desktop'", specifier = ">=0.0.59" },
     { name = "tuitela", specifier = ">=0.3.10" },
 ]
 provides-extras = ["desktop"]
@@ -716,7 +716,7 @@ wheels = [
 
 [[package]]
 name = "pyardor"
-version = "0.0.57"
+version = "0.0.61"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyside6", marker = "sys_platform == 'linux'" },
@@ -724,9 +724,9 @@ dependencies = [
     { name = "qtpy", marker = "sys_platform == 'linux'" },
     { name = "tzdata", marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e8/e3/d0941dca33f3bd45df7f5948ade81b731b2648b0e681805a009bb84f9740/pyardor-0.0.57.tar.gz", hash = "sha256:64e8ca475ca49cbf1c7436ece6cd09ece744c4e420358eda9f8a312ff57c23ea", size = 3155883, upload-time = "2026-12-26T04:24:49.405Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2d/00/f1a2991bdb6253050842361a364a5777f72332cdf0d1cd1aabeccf56211c/pyardor-0.0.61.tar.gz", hash = "sha256:963857a079b5049621ff961f948a35cecc898afcf2c1d9156186bc056c75c21c", size = 3162007, upload-time = "2026-12-26T19:02:28.238Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a3/02/76f3c692490d8ed13c61a60d0f58971913c25baaeaa9b5a2d854980260ce/pyardor-0.0.57-py3-none-any.whl", hash = "sha256:061d32445535718511776d5d68f9e7900a2ed0b598e4576dd349a85dd6d9e113", size = 3329395, upload-time = "2026-12-26T04:24:47.912Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/78/0cbcbc652126a6951c3814207de148dc8c8d594317e7d1924e1df43ec48b/pyardor-0.0.61-py3-none-any.whl", hash = "sha256:f0a4c4516d0b89281dc4b463609154478936f16680980e65bc5f8ac19f3259f9", size = 3337214, upload-time = "2026-12-26T19:02:26.503Z" },
 ]
 
 [[package]]

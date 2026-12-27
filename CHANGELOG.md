@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.2.14] - 2026-12-26
+
+### Changed
+
+- Desktop UI: the ping and MTR charts write their values in milliseconds, like the tables, in the axis and in the
+  tooltip (#52). The desktop extra needs `pyardor>=0.0.59`.
+- The project is at <https://github.com/fabiohcsouza/icmpx>. The old links redirect there.
+
 ## [0.2.13] - 2026-12-26
 
 ### Changed
