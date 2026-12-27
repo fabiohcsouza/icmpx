@@ -33,6 +33,18 @@ home:
     - { label: pip, command: pip install icmpx }
 ---
 
+## Try without installing
+
+With [uv](https://docs.astral.sh/uv/), each command runs straight from PyPI.
+
+```bash
+uvx icmpx@latest                      # terminal UI
+uvx icmpx@latest ping 1.1.1.1 -c 8
+uvx icmpx@latest trace 1.1.1.1
+uvx icmpx@latest mtr 1.1.1.1
+uvx --python 3.14 --from 'icmpx[desktop]@latest' icmpx gui  # desktop UI
+```
+
 ## Example
 
 === "Code"
@@ -70,6 +82,6 @@ home:
 
 - [Install](install.md): every system, with or without Python.
 - [Getting started](getting-started.md): the three functions and `Client`.
-- [Tutorials](tutorials/monitor-hosts.md): monitor hosts, find a slow hop, use the results in a script.
-- [Command line](command-line.md), [Terminal UI](terminal-ui.md) and [Desktop UI](desktop-ui.md).
+- [Tutorials](guides/monitor-hosts.md): monitor hosts, find a slow hop, use the results in a script.
+- [Command line](cli.md), [Terminal UI](terminal-ui.md) and [Desktop UI](desktop-ui.md).
 - [Python API](api.md): every public name.

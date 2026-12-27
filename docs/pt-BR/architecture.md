@@ -1,8 +1,6 @@
 # Arquitetura
 
-[English](architecture.md)
-
-Como o icmpx é feito, do socket até a tela. Para usar a biblioteca, comece pelo [README](../README-PT-BR.md).
+Como o icmpx é feito, do socket até a tela. Para usar a biblioteca, comece por [Começando](getting-started.md).
 
 ## Visão geral
 
@@ -95,7 +93,7 @@ Cada caminho tem o seu jeito de ligar a resposta ao pedido:
 
 Um erro ICMP traz o começo do pacote que o causou. É dali que `parse_reply` lê o identificador e o número de sequência.
 
-Como liberar o ping socket no Linux está em [Permissões](../README-PT-BR.md#permissões).
+Como liberar o ping socket no Linux está em [Permissões](permissions.md).
 
 ## Traceroute e MTR
 

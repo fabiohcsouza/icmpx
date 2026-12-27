@@ -1,8 +1,6 @@
 # Architecture
 
-[Português](architecture-PT-BR.md)
-
-How icmpx is built, from the socket to the screen. To use the library, start with the [README](../README.md).
+How icmpx is built, from the socket to the screen. To use the library, start with [Getting started](getting-started.md).
 
 ## Overview
 
@@ -96,7 +94,7 @@ Each one tells `Client` whose answer it got in its own way:
 An ICMP error carries the start of the packet that caused it. `parse_reply` reads the identifier and the sequence
 number from there.
 
-How to allow the ping socket on Linux is in [Permissions](../README.md#permissions).
+How to allow the ping socket on Linux is in [Permissions](permissions.md).
 
 ## Traceroute and MTR
 

@@ -1,7 +1,7 @@
 # Maintainer: fabiohcsouza <https://github.com/fabiohcsouza>
 # Installs the portable folder of the GitHub release; nothing is built here.
 pkgname=icmpx-bin
-pkgver=0.2.15
+pkgver=0.2.16
 pkgrel=1
 pkgdesc='ICMP ping, traceroute and MTR: command line, terminal and desktop UI'
 arch=('x86_64')
@@ -20,7 +20,7 @@ source=(
   "LICENSE-${pkgver}::${_raw}/LICENSE"
 )
 sha256sums=(
-  'a2761a6748218a78170da09717a7e90ce339bbca7f9d14c84a7a7bbd83ff9284'
+  '2ea0a4a09fb75654dc62b5ff9ebb61c9f3131ceb37870a9a8a43983c88e913eb'
   '7cce24a5fd829f135ca552f66ecb4b07b7d9c4d54656d2d5495f8447c2a77140'
   '252c66d3a6cc0c96e40a9e7bc0a5a8361586b747c3c410d1b3bb4b9d0341a426'
   '846677b88e66d7cd954084adb9a3f784e23de5af1137a862aeb5399c55a18a60'
