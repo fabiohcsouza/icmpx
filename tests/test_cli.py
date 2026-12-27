@@ -105,9 +105,9 @@ def test_a_piped_ping_has_no_trend(monkeypatch, capsys) -> None:
 
 @pytest.mark.parametrize(("mode", "colored"), [("truecolor", True), ("none", False)])
 def test_ping_colors_its_trend_with_the_saved_theme(mode: Any, colored: bool, monkeypatch, capsys) -> None:
+    monkeypatch.setattr(sys, "platform", "linux")  # before store.path(): it depends on the platform
     store.path().parent.mkdir(parents=True)
     store.path().write_text('{"theme": "nord"}', encoding="utf-8")
-    monkeypatch.setattr(sys, "platform", "linux")
     before = look.colors
     set_color_mode(mode)  # "none" is what NO_COLOR gives
     try:
