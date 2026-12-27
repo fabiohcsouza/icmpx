@@ -3,15 +3,36 @@
 from __future__ import annotations
 
 import math
-from functools import partial
+import os
+import sys
+from functools import lru_cache, partial
 from typing import TYPE_CHECKING, Any, NamedTuple, TypeVar, cast
 
-from tuitela import App, AppKeys, Model, Quit, Resize, Row, Sparkline, Spinner, Table, Text, Update, fx, render
+from tuitela import (
+    THEMES,
+    App,
+    AppKeys,
+    Model,
+    Quit,
+    Resize,
+    Row,
+    Sparkline,
+    Spinner,
+    Style,
+    Table,
+    Text,
+    Update,
+    fx,
+    render,
+)
+from tuitela.render.style import sgr
 
 from ._mtr import MAX_TRAIL, TIMES, Mtr, label
+from .tui import store
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Collection, Generator, Iterator
+    from pathlib import Path
 
     from ._models import Hop
 
@@ -35,6 +56,8 @@ class Live(Model):
     error: Exception | None = None
     width: int = 80
     height: int = 24
+    grid: Any = "none"  # this and the spinner: as saved in the terminal UI's Look
+    spinner: Any = "dots"
 
 
 update = Update()
@@ -69,59 +92,88 @@ def _job(steps: Iterator[Any]) -> Generator[Any, None, Exception | None]:
     return None
 
 
-def _room(m: Live, sheet: Sheet) -> int:
-    """Columns left for the host."""
-    return m.width - TTL_WIDTH - GAP - sum(width + GAP for _, width in sheet.columns)
+def _build(sheet: Sheet, rows: list[Any], host: int, grid: Any, **options: Any) -> Table:
+    titles, widths = zip(*sheet.columns, strict=True)
+    return Table(rows, columns=("", "Host", *titles), widths=(TTL_WIDTH, host, *widths), gap=GAP, grid=grid, **options)
 
 
-def _lines(m: Live) -> int:
-    """Rows of the table under the status and the header. One line stays free: a frame as tall as the terminal
-    scrolls, and leaves a copy of itself in the scrollback."""
-    return max(1, m.height - 3)
+def _chrome(sheet: Sheet, grid: str) -> tuple[int, int, int]:
+    """What tuitela draws around the cells with `grid`: the columns besides the host's, the rows of a table of one
+    hop and the rows each other hop adds."""
+    cells = ("",) * (len(sheet.columns) + 2)
+    (width, one), (_, two) = (_build(sheet, [cells] * n, 1, grid).measure(sys.maxsize) for n in (1, 2))
+    return width - 1, one, two - one
+
+
+def _lines(m: Live, sheet: Sheet, grid: str) -> int:
+    """Hops the table holds under the status. One line stays free: a frame as tall as the terminal scrolls, and
+    leaves a copy of itself in the scrollback."""
+    _, one, step = _chrome(sheet, grid)
+    return max(1, (m.height - 2 - one) // step + 1)
+
+
+def _grid(m: Live, sheet: Sheet) -> Any:
+    """The saved grid, unless the terminal has no row for it or it is what would cut an address."""
+    width, one, _ = _chrome(sheet, m.grid)
+    longest = max((len(addr) for _, addr, _, _ in sheet.rows), default=0)
+    return m.grid if one <= m.height - 2 and longest <= m.width - width else "none"
+
+
+def _plan(m: Live, draw: Callable[[Any, int], Sheet]) -> tuple[Sheet, Any]:
+    """What to draw and with which grid: a grid that does not fit drops the trend of a wide terminal first."""
+    sheet = draw(m.shot, m.width)
+    for candidate in (sheet, draw(m.shot, min(m.width, TREND_FROM - 1))):
+        if _grid(m, candidate) == m.grid:
+            return candidate, m.grid
+    return sheet, "none"
 
 
 def fits(m: Live, sheet: Sheet) -> bool:
     """The whole table is on screen, under the status and the header, with no address cut."""
-    return len(sheet.rows) <= _lines(m) and all(len(addr) <= _room(m, sheet) for _, addr, _, _ in sheet.rows)
+    grid = _grid(m, sheet)
+    room = m.width - _chrome(sheet, grid)[0]
+    return len(sheet.rows) <= _lines(m, sheet, grid) and all(len(addr) <= room for _, addr, _, _ in sheet.rows)
 
 
-def _table(m: Live, sheet: Sheet) -> Table:
-    room = _room(m, sheet)
+def _table(m: Live, sheet: Sheet, grid: str) -> Table:
+    room = m.width - _chrome(sheet, grid)[0]
     names = [name if len(name := label(addr, host)) <= room else addr for _, addr, host, _ in sheet.rows]
     rows = [
         (str(ttl), Text(name, style="$muted" if name == "*" else None), *cells)
         for (ttl, _, _, cells), name in zip(sheet.rows, names, strict=True)
     ]
-    titles, widths = zip(*sheet.columns, strict=True)
     host = min(room, max(map(len, names), default=4))
-    align = ("right", "left", *("left" if title == "Trend" else "right" for title in titles))
-    return Table(rows, columns=("", "Host", *titles), widths=(TTL_WIDTH, host, *widths), align=align,
-                 gap=GAP, grid="none", selected_style="")  # fmt: skip
+    align = ("right", "left", *("left" if title == "Trend" else "right" for title, _ in sheet.columns))
+    return _build(sheet, rows, host, grid, align=align, selected_style="")
 
 
 def view(m: Live, *, title: str, draw: Callable[[Any, int], Sheet]) -> Iterator[Any]:
-    sheet = draw(m.shot, m.width)
-    mark = Spinner() if m.running else Text("●", style="$error" if m.error else "$success")
+    sheet, grid = _plan(m, draw)
+    mark = Spinner(kind=m.spinner) if m.running else Text("●", style="$error" if m.error else "$success")
     hint = " · ctrl+c stops" if m.running else ""
     yield Row(mark, Text(title, style="bold"), Text(sheet.status + hint, style="$muted", wrap=False), gap=1)
     if m.running or fits(m, sheet):
-        yield _table(m, sheet._replace(rows=sheet.rows[-_lines(m) :]))
+        yield _table(m, sheet._replace(rows=sheet.rows[-_lines(m, sheet, grid) :]), grid)
 
 
-def make(title: str, steps: Iterator[Any], first: Any, draw: Callable[[Any, int], Sheet]) -> App:
+def make(
+    title: str, steps: Iterator[Any], first: Any, draw: Callable[[Any, int], Sheet], theme: str = "", **looks: Any
+) -> App:
     job = fx.work(partial(_job, steps), own_thread=True, on_progress=got, on_done=ended)
     keys = AppKeys(quit=(), theme=None, help=None, palette=None)
-    return App(Live(shot=first), update, partial(view, title=title, draw=draw), init=job, keys=keys,
+    model = Live(shot=first, **{key: looks[key] for key in ("grid", "spinner") if key in looks})
+    return App(model, update, partial(view, title=title, draw=draw), init=job, keys=keys, theme=theme or "tokyo-night",
                inline=True, background=False)  # fmt: skip
 
 
 def follow(title: str, steps: Iterator[Shot], first: Shot, draw: Callable[[Shot, int], Sheet]) -> tuple[Shot, bool]:
     """Draw each snapshot of `steps` until they end or ctrl+c. The last one, and whether it is whole on screen."""
-    final = make(title, steps, first, draw).run()
+    theme, looks = store.saved_look(store.path())
+    final = make(title, steps, first, draw, theme, **looks).run()
     if final.error is not None:
         raise final.error
     shot = cast("Shot", final.shot)
-    return shot, fits(final, draw(shot, final.width))
+    return shot, fits(final, _plan(final, draw)[0])
 
 
 # ------------------------------------------------------------ what each command shows
@@ -138,6 +190,20 @@ def _spark(rtts: Collection[float | None], **layout: Any) -> Sparkline:
 def trend(rtts: Collection[float | None]) -> str:
     """The MTR table's trend as plain text: a bar per reply, a gap for a lost one."""
     return render(_spark(rtts), len(rtts), 1).lines()[0]
+
+
+@lru_cache(maxsize=1)  # asked for on every reply of a ping, and the file may be large
+def _saved_theme(file: Path) -> str:
+    return store.saved_look(file)[0]
+
+
+def colored(line: str) -> str:
+    """`line` in the primary color of the theme saved in the terminal UI, or as it is."""
+    theme = _saved_theme(store.path())
+    if not theme or (sys.platform == "win32" and "WT_SESSION" not in os.environ):  # the old console prints the codes
+        return line
+    start = sgr(Style(fg=THEMES[theme].primary).cell)
+    return line if start == sgr(Style().cell) else f"{start}{line}{sgr(Style().cell)}"  # the same with NO_COLOR
 
 
 def mtr_sheet(mtr: Mtr, width: int, *, count: int) -> Sheet:

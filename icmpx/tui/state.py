@@ -35,12 +35,13 @@ LOOKS: tuple[tuple[str, str, tuple[str | bool, ...], str], ...] = (
     ("input", "Inputs", ("box", "plain", "underline", "filled"), "the target and the options"),
     ("grid", "Table lines", ("header", "none", "lines", "full", "rounded"), "the results"),
     ("spinner", "Spinner", ("dots", "line", "arc", "circle", "bounce", "grow", "pulse", "clock"), "a run in progress"),
-    ("icons", "Icons", ("large", "small"), "the folded sidebar"),
+    ("icons", "Icons", ("large", "small", "ascii"), "the sidebar, the header and the marks"),
     ("space", "Spacing", ("roomy", "compact"), "the margin and the blank rows of a tall terminal"),
     ("colors", "Color depth", ("truecolor", "256", "16", "none"), "how many colors the terminal gets, for this run"),
 )
 OWN_LOOKS = ("icons", "space")  # drawn by this app; the others are tuitela's
 KEPT_LOOKS = tuple(key for key, *_ in LOOKS if key != "colors")  # the color depth follows the terminal
+PLAIN = str.maketrans("·…⌕", "|~>")  # what the ascii icons write in place of the signs in the text
 WIDE = 118  # columns of the page (the sidebar and the margin left out) from which the chart sits beside the table
 SHORT_HEIGHT = 30  # rows under which the menu and the header share one and the results give up their spare rows
 SIDE_MIN = 120  # columns from which the sidebar shows unless toggled, and then folds to its icons
@@ -235,8 +236,12 @@ class State(Model):
     ] = ()  # the Look settings kept between runs: (key, value), keys of KEPT_LOOKS
 
     @property
-    def big_icons(self) -> bool:
-        return dict(self.looks).get("icons") != "small"
+    def icons(self) -> str:
+        return str(dict(self.looks).get("icons", "large"))
+
+    def signs(self, text: str) -> str:
+        """`text` of this app as the icons picked in Look write it."""
+        return text.translate(PLAIN) if self.icons == "ascii" else text
 
     @property
     def compact(self) -> bool:

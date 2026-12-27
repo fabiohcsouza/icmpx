@@ -1,9 +1,15 @@
+import re
+import sys
 from collections.abc import Iterator
+from typing import Any
 
 import pytest
+from tuitela import look
+from tuitela.render.style import set_color_mode
 
 from icmpx import Client, Hop, Reply
 from icmpx.__main__ import main
+from icmpx.tui import store
 
 TARGET = "192.0.2.9"
 
@@ -95,3 +101,31 @@ def test_a_piped_ping_has_no_trend(monkeypatch, capsys) -> None:
     out = capsys.readouterr().out
     assert "Trend" not in out
     assert "\r" not in out
+
+
+@pytest.mark.parametrize(("mode", "colored"), [("truecolor", True), ("none", False)])
+def test_ping_colors_its_trend_with_the_saved_theme(mode: Any, colored: bool, monkeypatch, capsys) -> None:
+    store.path().parent.mkdir(parents=True)
+    store.path().write_text('{"theme": "nord"}', encoding="utf-8")
+    monkeypatch.setattr(sys, "platform", "linux")
+    before = look.colors
+    set_color_mode(mode)  # "none" is what NO_COLOR gives
+    try:
+        ping(monkeypatch, terminal=True)
+    finally:
+        set_color_mode(before)
+
+    out = capsys.readouterr().out
+    assert ("\x1b[0;38;2;136;192;208m" in out) == colored  # nord's primary
+    plain = re.sub(r"\x1b\[[0-9;]*m", "", out)
+    lines = plain.split("\n")
+    assert lines[3].rsplit("\r", 1)[-1].rstrip() == "Trend  ▄ █"
+    for line in lines[1:4]:  # each reply covers the trend it is written over
+        before_it, _, reply = line.rpartition("\r")
+        assert len(reply) >= len(before_it.rpartition("\r")[2])
+
+
+def test_a_piped_ping_does_not_import_the_terminal_library(monkeypatch) -> None:
+    for name in ("tuitela", "icmpx._live"):
+        monkeypatch.setitem(sys.modules, name, None)  # importing it would raise
+    assert ping(monkeypatch, terminal=False) == 0

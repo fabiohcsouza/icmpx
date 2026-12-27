@@ -61,6 +61,9 @@ Uma aba de Ping aceita até 10 hosts, separados por espaços. Dá para ter até 
 São 13 temas (`ctrl+t`): tokyo-night, catppuccin-mocha, gruvbox, nord, light, rose-pine, dracula, kanagawa,
 everforest, solarized-dark, solarized-light, catppuccin-latte e one-dark.
 
+Os ícones (`f3`) são grandes (large), pequenos (small) ou ascii, que desenha a barra lateral, o cabeçalho e os
+sinais do app em ASCII puro. `icmpx trace` e `icmpx mtr` seguem o tema, o spinner e as linhas de tabela salvos.
+
 Configurações, tema, aparência e histórico ficam salvos entre execuções, em `tui.json`:
 
 | Sistema | Pasta                                 |

@@ -53,13 +53,16 @@ A Ping tab takes up to 10 hosts, separated by spaces. Up to 9 tabs can be open.
 | `ctrl+t`                | theme picker                                              |
 | `f1`                    | keys                                                      |
 | `f2`                    | settings: the defaults of a new tab                       |
-| `f3`                    | look: theme, borders, tabs, inputs, icon size, spacing    |
+| `f3`                    | look: theme, borders, tabs, inputs, icons, spacing        |
 | `ctrl+q`, `ctrl+c`      | quit                                                      |
 
 ## Themes and history
 
 There are 13 themes (`ctrl+t`): tokyo-night, catppuccin-mocha, gruvbox, nord, light, rose-pine, dracula,
 kanagawa, everforest, solarized-dark, solarized-light, catppuccin-latte and one-dark.
+
+The icons (`f3`) are large, small or ascii, which draws the sidebar, the header and the marks of the app in
+plain ASCII. `icmpx trace` and `icmpx mtr` follow the saved theme, spinner and table lines.
 
 Settings, theme, look and history are kept between runs, in `tui.json`:
 

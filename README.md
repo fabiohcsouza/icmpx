@@ -180,7 +180,7 @@ Look, Settings and Keys; in a terminal of 120 columns by 30 rows or more it fold
 | `ctrl+t`                | theme picker                                              |
 | `f1`                    | keys                                                      |
 | `f2`                    | settings: the defaults of a new tab                       |
-| `f3`                    | look: theme, borders, tabs, inputs, icon size, spacing    |
+| `f3`                    | look: theme, borders, tabs, inputs, icons, spacing        |
 | `ctrl+q`, `ctrl+c`      | quit                                                      |
 
 ## Desktop UI

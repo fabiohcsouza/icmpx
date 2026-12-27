@@ -24,6 +24,10 @@ icmpx mtr HOST [-c 10] [-i 1.0] [-m 30] [-n] [-s 0] [-W 1.0]
 
 `Ctrl+C` stops early and keeps what was measured.
 
+In a terminal, `trace` and `mtr` follow the theme, spinner and table lines saved in the terminal UI
+([`f3`](terminal-ui.md)), and `ping` draws its trend in the color of the theme. A grid that does not fit the
+terminal is left out. Piped output is always plain.
+
 ## ping
 
 One line per reply. In a terminal, the trend of the latest replies stays under them.

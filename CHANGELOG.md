@@ -4,8 +4,21 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Terminal UI: an `ascii` icon style, which draws the sidebar, the header, the status marks and the chart legend
+  in plain ASCII (#55).
+
+### Changed
+
+- Terminal UI: the tool and names fields follow the Inputs style picked in Look, without a box unless it is
+  `box` (#55).
+- `icmpx trace` and `icmpx mtr` in a terminal follow the theme, spinner and table lines saved in the terminal UI,
+  and `icmpx ping` draws its trend in the color of the theme (#55).
+
 ### Fixed
 
+- Terminal UI: the options of a traceroute or MTR tab no longer lose the names switch in a narrow terminal (#55).
 - Terminal UI: the axis of the latency charts shows two decimals, like the tables, instead of up to six digits.
 
 ## [0.2.15] - 2026-12-27
