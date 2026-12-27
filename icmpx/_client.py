@@ -171,6 +171,13 @@ class Client:
     Windows uses the system ICMP API, which needs no privilege and ignores `source`.
     The socket opens on first use and stays open until `close()` or the end of the
     `with` block. A client is not thread-safe: use one per thread.
+
+    ```python
+    from icmpx import Client
+
+    with Client(timeout=2.0) as client:
+        print(client.probe("127.0.0.1"))
+    ```
     """
 
     def __init__(
@@ -350,7 +357,15 @@ class Client:
 
 
 def probe(target: str, *, ttl: int = 64, timeout: float = 1.0, size: int = 0) -> Reply:
-    """Send one echo request on a socket opened for this call."""
+    """Send one echo request on a socket opened for this call.
+
+    ```python
+    import icmpx
+
+    reply = icmpx.probe("127.0.0.1", timeout=2.0)  # seconds
+    print(reply.error or f"{reply.rtt:.2f} ms")
+    ```
+    """
     with Client(timeout, ttl) as client:
         return client.probe(target, size=size)
 
@@ -363,7 +378,15 @@ def ping(
     timeout: float = 1.0,
     size: int = 0,
 ) -> list[Reply]:
-    """Ping on a socket opened for this call."""
+    """Ping on a socket opened for this call.
+
+    ```python
+    import icmpx
+
+    for reply in icmpx.ping("127.0.0.1", count=3, interval=0.5):
+        print(reply)
+    ```
+    """
     with Client(timeout) as client:
         return client.ping(target, count, interval=interval, size=size)
 
@@ -377,6 +400,14 @@ def traceroute(
     size: int = 0,
     resolve_dns: bool = False,
 ) -> list[Hop]:
-    """Traceroute on a socket opened for this call."""
+    """Traceroute on a socket opened for this call.
+
+    ```python
+    import icmpx
+
+    for hop in icmpx.traceroute("127.0.0.1", max_hops=5):
+        print(hop.ttl, hop.addr)
+    ```
+    """
     with Client(timeout) as client:
         return client.traceroute(target, max_hops=max_hops, probes=probes, size=size, resolve_dns=resolve_dns)
