@@ -19,7 +19,7 @@ from ardor import (
     MenuSub,
 )
 
-from .state import CHARTS, MAX_SESSIONS, THEMES, TOOLS, Icmp, entry_key
+from .state import MAX_SESSIONS, THEMES, TOOLS, Icmp, entry_key, has_chart
 
 PROJECT_URL = "https://github.com/fabiohcsouza/icmpx"
 
@@ -93,7 +93,7 @@ def _session_items(s: Icmp) -> tuple[list[Entry], list[Entry]]:
     file: list[Entry] = []
     if x.rows:
         file.append(MenuItem("Export results as CSV", Icmp.export_csv, icon="download", key="export"))
-        if x.tool in CHARTS:
+        if has_chart(x):
             file.append(MenuItem("Save chart as PNG", Icmp.save_chart, icon="image-down", key="chart"))
     file += [
         MenuItem("Save target", Icmp.save_current, icon="star", key="save-target"),

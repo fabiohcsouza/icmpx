@@ -48,7 +48,7 @@ CSS = [
     .ui-menubar { align-self: flex-start; margin: 0.25rem 0.5rem; }
     .ui-sidebar { border-right: 0; background: transparent; }
     .ui-sidebar + .ui-page {
-        margin: 0 0.5rem 0.5rem 0; border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px);
+        margin: 0 0.5rem 0.5rem 0; box-shadow: var(--shadow-sm); border-radius: calc(var(--radius) + 4px);
         background: var(--background); overflow: hidden;
     }
     .ui-page > .ui-header { container-type: inline-size; padding: 0 0.5rem; }
@@ -93,8 +93,10 @@ CSS = [
         .request-bar .ui-toggle, .request-bar .ui-button { min-width: 0; padding-inline: 0.375rem; }
         .hints > * { white-space: normal; }
     }
-    @media (max-width: 36rem) {
-        .ui-sidebar:not(.collapsed) { width: 12rem; }
+    /* a narrow window gives the whole width to the results; the sidebar button brings the icons back */
+    @media (max-width: 48rem) {
+        .ui-sidebar:not(.collapsed) { display: none; }
+        .ui-sidebar:not(.collapsed) + .ui-page { margin-left: 0.5rem; }
     }
     """,
     # a cut name ends in an ellipsis, and a row is as wide as its columns when the table scrolls sideways

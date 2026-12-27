@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.2.17] - 2026-12-27
+
+### Added
+
+- Desktop: a route map on Traceroute and MTR tabs.
+- Desktop: a system notification when a pinged host stops answering and when it is back, with a setting to
+  turn it off.
+
+### Changed
+
+- Desktop: loss and average come right after the name in the tables, a narrow window hides the sidebar, a run
+  with no answer shows no figures, and the content panel has no outline.
+
 ## [0.2.16] - 2026-12-27
 
 ### Added

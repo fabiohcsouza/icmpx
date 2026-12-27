@@ -410,7 +410,7 @@ wheels = [
 
 [[package]]
 name = "icmpx"
-version = "0.2.16"
+version = "0.2.17"
 source = { editable = "." }
 dependencies = [
     { name = "tuitela" },
@@ -438,7 +438,7 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "pyardor", marker = "python_full_version >= '3.14' and extra == 'desktop'", specifier = ">=0.0.59" },
+    { name = "pyardor", marker = "python_full_version >= '3.14' and extra == 'desktop'", specifier = ">=0.0.66" },
     { name = "tuitela", specifier = ">=0.3.10" },
 ]
 provides-extras = ["desktop"]
@@ -888,7 +888,7 @@ wheels = [
 
 [[package]]
 name = "pyardor"
-version = "0.0.64"
+version = "0.0.66"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyside6", marker = "sys_platform == 'linux'" },
@@ -896,9 +896,9 @@ dependencies = [
     { name = "qtpy", marker = "sys_platform == 'linux'" },
     { name = "tzdata", marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b3/7f/60a78141adb1c5f0e7d65dcc57cc8bc11c4c499281ea13e97c7d8326c9b0/pyardor-0.0.64.tar.gz", hash = "sha256:c3759587733cea0853601d39b7f7296d76d4808773ab512b233e8d7dae0ed9aa", size = 3189041, upload-time = "2026-12-27T08:16:12.634Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/35/a2/c46f29c7bb4d965d6273c718dfa153bfdd3e97028dab13ddcb50afc8bd7d/pyardor-0.0.66.tar.gz", hash = "sha256:f74cb80a39499caca70a99de242c2b88a18ab19b91fecdb14e1c8a2480c12c42", size = 3162447, upload-time = "2026-12-27T20:51:33.99Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e0/57/85c62cef1620f27ca1dd031058c24d019856dd25d9949c769b059f6a49c0/pyardor-0.0.64-py3-none-any.whl", hash = "sha256:d0088762bee500ad1ca780f92e4486539daf4c7049ef0268552617ad25d72b9e", size = 3368893, upload-time = "2026-12-27T08:16:11.356Z" },
+    { url = "https://files.pythonhosted.org/packages/0b/e5/ea84ca152e7988b3de0b36953ed3526c23935ac876e2fde830bcff0f125c/pyardor-0.0.66-py3-none-any.whl", hash = "sha256:32a2e920cb6c2bb45ce22b8d8a323346d83d1c9b376b0ac7fee4f2f310206810", size = 3357448, upload-time = "2026-12-27T20:51:31.899Z" },
 ]
 
 [[package]]
@@ -1546,14 +1546,14 @@ wheels = [
 
 [[package]]
 name = "zensical-folio"
-version = "0.0.8"
+version = "0.0.9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "zensical" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e7/af/b2b5055bc95246b325f4f1912f9c7cc66e20ccf0538bb51b8fd8f7669884/zensical_folio-0.0.8.tar.gz", hash = "sha256:bca70a2f307988bb8988bec40bd625249559d207429a4410ef5ef557340c304b", size = 95298, upload-time = "2026-12-27T19:38:20Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/89/ce/37f95c16278426d8ad35878fd6cbf3f522b89e4f8f547ad871282181490b/zensical_folio-0.0.9.tar.gz", hash = "sha256:e885a5a3431990c58f7cbef97b76b4fb9a44606ba7b6dc47b9c4b688d9293970", size = 95550, upload-time = "2026-12-27T21:01:24.153Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4e/05/da1f42f29470deefe498aa565b7aa2a49e0a4d093d13efc01c9bd572f921/zensical_folio-0.0.8-py3-none-any.whl", hash = "sha256:9b6588482ae563c69c0c108648474bca44fae96f2ef2efc94e14667e0343f074", size = 105302, upload-time = "2026-12-27T19:38:18.805Z" },
+    { url = "https://files.pythonhosted.org/packages/b3/80/29eb77e45f0af5f96d14adefdf1146078262147e90eddcff0dde98b20b7d/zensical_folio-0.0.9-py3-none-any.whl", hash = "sha256:e7396832e15ed1fb37c5752ab2654761e352671aad2a2f1635bc03c76ac280b7", size = 105600, upload-time = "2026-12-27T21:01:23.016Z" },
 ]
 
 [[package]]
