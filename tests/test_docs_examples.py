@@ -57,3 +57,20 @@ def test_example_runs(code: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
     except SystemExit as exit_:
         status = exit_.code
     assert status == 0
+
+
+EXAMPLES_DIR = Path(__file__).parent.parent / "examples"
+
+
+@pytest.mark.usefixtures("icmp_socket")
+@pytest.mark.parametrize(("name", "stops"), [("ping.py", False), ("traceroute.py", False), ("monitor.py", True)])
+def test_the_scripts_of_the_examples_run(name: str, stops: bool, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Each script takes the host as an argument; monitor runs until Ctrl+C, here the end of a round."""
+
+    def sleep(_: float) -> None:
+        if stops:
+            raise KeyboardInterrupt
+
+    monkeypatch.setattr("sys.argv", [name, "127.0.0.1"])
+    monkeypatch.setattr("time.sleep", sleep)
+    runpy.run_path(str(EXAMPLES_DIR / name), run_name="__main__")

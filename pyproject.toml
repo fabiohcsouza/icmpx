@@ -58,7 +58,7 @@ dev = [
     "ty>=0.0.26",
 ]
 docs = [
-    "zensical-folio>=0.0.3",
+    "zensical-folio>=0.0.4",
 ]
 
 [tool.ruff]
