@@ -4,16 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.2.18] - 2026-12-27
+
 ### Added
 
-- Examples in the docstrings of `Client`, `ping`, `traceroute`, `probe` and `Stats`, and an example scripts
-  page on the site.
+- Examples, arguments and errors in the docstrings of the public API, and an example scripts page on the site.
 - Development and migration pages on the site.
 
 ### Changed
 
 - The API reference is generated from the docstrings.
 - The README is short and links to the site.
+- Desktop: pyardor 0.0.68.
 
 ## [0.2.17] - 2026-12-27
 
