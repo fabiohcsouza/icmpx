@@ -287,7 +287,7 @@ def _ping_results(s: Ping, wide: bool, height: int) -> Iterator[Any]:
         yield Panel(_table(s), grow=1)
         return
     colors = [LINE_COLORS[i % len(LINE_COLORS)] for i in range(len(s.history))]
-    lines = LineChart([latency(replies) for replies in s.history], colors=colors, minimum=0, grow=1)
+    lines = LineChart([latency(replies) for replies in s.history], colors=colors, minimum=0, format=_ms, grow=1)
     legend = Wrap(*(Text(f"━ {host}", style=color) for (host, _), color in zip(s.tallies, colors, strict=True)), gap=2)
     if wide:
         yield Row(Panel(_table(s, grow=0)), Panel(lines, legend, title="rtt ms", grow=1), gap=1, grow=1)
@@ -303,7 +303,7 @@ def _trace_results(s: Trace, _wide: bool, _height: int) -> Iterator[Any]:
 def _mtr_results(s: Mtr, wide: bool, height: int) -> Iterator[Any]:
     table = Panel(_table(s, gap=1, widths=(None, None, HOSTNAME_WIDTH, *(None,) * len(STATS_COLUMNS))), grow=1)
     bars = _bars((str(ttl), t.stats.avg) for ttl, t in enumerate(s.hops, 1))
-    chart = LineChart([latency(s.trail)], minimum=0) if s.trail else None
+    chart = LineChart([latency(s.trail)], minimum=0, format=_ms) if s.trail else None
     if wide:
         top = (Panel(chart, title="target rtt ms", height=CHART_HEIGHT + 2),) if chart else ()
         yield Row(table, Col(*top, Panel(bars, title="avg ms", grow=1), width=SIDE_CHART_WIDTH), gap=1, grow=1)

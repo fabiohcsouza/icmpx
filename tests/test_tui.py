@@ -1271,6 +1271,18 @@ def test_a_short_terminal_shows_several_mtr_hops() -> None:
     assert screen.count("192.0.2.1  ") >= 5
 
 
+@pytest.mark.parametrize("tool", [Ping, Mtr])
+def test_the_latency_axis_has_two_decimals_like_the_table(tool: type[Ping] | type[Mtr]) -> None:
+    line = (Reply("192.0.2.1", 0, addr="192.0.2.1", rtt=5.221254, type=ECHO_REPLY),)
+    tally = update.Tally(addr="192.0.2.1", stats=Stats().add(line[0]))
+    results: dict[str, Any] = {"tallies": (("192.0.2.1", tally),), "history": (line,)} if tool is Ping else {
+        "hops": (tally,), "end": 1, "trail": line}  # fmt: skip
+    screen = Tester(app.make(one(tool(started=1.0, ended=2.0, target="192.0.2.1", **results))), cmds=True).screen()
+
+    assert "5.22" in screen
+    assert "5.2212" not in screen
+
+
 def test_the_keys_dialog_reaches_its_last_line_on_a_short_terminal() -> None:
     t = Tester(
         app.make(State(tabs=tuple(Ping(id=i, started=1.0) for i in range(MAX_TABS)), next_id=MAX_TABS)),

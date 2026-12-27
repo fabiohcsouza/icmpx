@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- Terminal UI: the axis of the latency charts shows two decimals, like the tables, instead of up to six digits.
+
 ## [0.2.15] - 2026-12-27
 
 ### Changed

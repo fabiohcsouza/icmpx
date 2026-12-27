@@ -81,7 +81,7 @@ def _options(o: Opts) -> dict[str, Any]:
 
 
 def _points(replies: tuple[Reply, ...]) -> list[float | None]:
-    """A line of the chart: ms in the six digits its axis shows, None for a lost probe."""
+    """A line of the chart: ms in six digits, None for a lost probe."""
     return [None if r.rtt is None else float(f"{r.rtt:.6g}") for r in replies[-MAX_POINTS:]]
 
 
