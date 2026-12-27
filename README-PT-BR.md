@@ -15,9 +15,9 @@ para laços de medição, e uma linha de comando com interface de terminal e int
 
 [Documentação](https://fabiohcsouza.github.io/icmpx/pt-BR/) · [English](README.md) · [Arquitetura](docs/pt-BR/architecture.md)
 
-![A interface desktop no tema escuro, depois de um ping](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/gui.png)
+![A interface desktop no tema escuro, depois de um ping](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/assets/images/desktop-ping-dark.png)
 
-![A interface de terminal depois de um ping](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/tui.svg)
+![A interface de terminal depois de um ping](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/assets/images/tui-ping-dark.svg)
 
 ## Rodar sem instalar
 
@@ -133,11 +133,11 @@ segundos, `-m` número máximo de saltos, `-n` não resolve nomes por DNS revers
 
 Um ping:
 
-![icmpx ping: uma linha por resposta e a tendência embaixo](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/cli-ping.svg)
+![icmpx ping: uma linha por resposta e a tendência embaixo](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/assets/images/cli-ping.svg)
 
 Um trace:
 
-![A tabela do icmpx trace abaixo do prompt](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/cli-trace.svg)
+![A tabela do icmpx trace abaixo do prompt](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/assets/images/cli-trace.svg)
 
 O mesmo trace com a saída redirecionada:
 
@@ -152,7 +152,7 @@ $ icmpx trace www.example.com | cat
 
 Um MTR enquanto roda:
 
-![A tabela do icmpx mtr abaixo do prompt](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/cli-mtr.svg)
+![A tabela do icmpx mtr abaixo do prompt](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/assets/images/cli-mtr.svg)
 
 ## Interface de terminal
 
@@ -209,13 +209,13 @@ e histórico ficam guardados entre execuções. Feita com [ardor](https://pypi.o
 
 O escuro é o visual padrão das duas interfaces.
 
-| Desktop, tema claro                                                                                              | Desktop, configurações                                                                                                  |
-| ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| ![Interface desktop no tema claro](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/gui-light.png) | ![Diálogo de configurações do desktop](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/gui-settings.png) |
+| Desktop, tema claro                                                                                                                     | Desktop, configurações                                                                                                                          |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Interface desktop no tema claro](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/assets/images/desktop-ping-light.png) | ![Diálogo de configurações do desktop](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/assets/images/desktop-settings-light.png) |
 
-| Terminal, `catppuccin-latte` (claro)                                                                                 | Terminal, `gruvbox`                                                                                                      |
-| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| ![Interface de terminal em tema claro](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/tui-light.svg) | ![Interface de terminal no tema gruvbox](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/tui-gruvbox.svg) |
+| Terminal, `catppuccin-latte` (claro)                                                                                                     | Terminal, `gruvbox`                                                                                                                          |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Interface de terminal em tema claro](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/assets/images/tui-theme-latte.svg) | ![Interface de terminal no tema gruvbox](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/assets/images/tui-theme-gruvbox.svg) |
 
 A interface de terminal traz 13 temas (`ctrl+t`): tokyo-night, catppuccin-mocha, gruvbox, nord, light,
 rose-pine, dracula, kanagawa, everforest, solarized-dark, solarized-light, catppuccin-latte e one-dark.

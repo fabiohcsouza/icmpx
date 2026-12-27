@@ -8,8 +8,6 @@ site_dir = "site"
 # docs/ also holds files of the repository: only the pages listed here go to the site.
 exclude_docs = """
 /*.md
-/*.png
-/*.svg
 /pt-BR/
 !/index.md
 !/install.md
