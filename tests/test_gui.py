@@ -21,7 +21,7 @@ from icmpx import Hop, Reply, Stats, gui
 from icmpx.gui import jobs, state
 from icmpx.gui.commands import KEYS
 from icmpx.gui.state import Session, entry_key, new_session, restore
-from icmpx.gui.tab import worst_loss
+from icmpx.gui.tab import chart_ms, worst_loss
 
 WAIT_S = 5.0
 HOPS = ("10.0.0.1", None, "192.0.2.9")  # the middle router never answers
@@ -368,6 +368,16 @@ def test_mtr_follows_a_route_that_grows(tester: Tester[gui.Icmp], monkeypatch: p
     monkeypatch.setitem(globals(), "HOPS", ("10.0.0.1", None, "10.0.0.7", "192.0.2.9"))  # one router more
     wait_for(tester, lambda s: len(current(s).rows) == 4 and current(s).rows[3][1] == "192.0.2.9")
     press(tester, f"stop-{sid}")
+
+
+def test_chart_values_are_milliseconds_and_small_ones_stay_apart() -> None:
+    assert [chart_ms(v) for v in (0, 0.02, 0.06, 4.654321, 1500)] == [
+        "0.0 ms",
+        "0.02 ms",
+        "0.06 ms",
+        "4.7 ms",
+        "1500.0 ms",
+    ]
 
 
 def test_worst_loss_needs_a_loss_and_picks_the_shallowest_hop() -> None:

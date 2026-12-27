@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Desktop UI: the ping and MTR charts write their values in milliseconds, like the tables, in the axis and in the
+  tooltip (#52). The desktop extra needs `pyardor>=0.0.59`.
+
 ## [0.2.13] - 2026-12-26
 
 ### Changed
