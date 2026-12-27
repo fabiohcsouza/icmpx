@@ -32,9 +32,9 @@ nav = [
 ]
 
 [project.theme]
+name = "folio"
+custom_dir = "overrides"
 language = "pt-BR"
-font = false # system fonts: nothing is loaded from another server
-features = ["content.code.copy", "content.tabs.link", "navigation.footer"]
 
 [project.extra]
 generator = false
@@ -42,3 +42,8 @@ alternate = [
   { name = "English", link = "/icmpx/", lang = "en" },
   { name = "Português", link = "/icmpx/pt-BR/", lang = "pt-BR" },
 ]
+
+[project.extra.folio]
+github = "fabiohcsouza/icmpx"
+pypi = "icmpx"
+links = [{ name = "Documentação", href = "install/" }]

@@ -17,3 +17,5 @@ site/
 .cache/
 # images of the Portuguese pages, copied by the images task
 docs/pt-BR/assets/
+# written by python -m zensical_folio.facts
+overrides/partials/folio/facts.html

@@ -57,7 +57,9 @@ dev = [
     "taskipy>=1.14.1",
     "ty>=0.0.26",
 ]
-docs = ["zensical==0.1.8"]
+docs = [
+    "zensical-folio>=0.0.2",
+]
 
 [tool.ruff]
 line-length = 120
@@ -123,3 +125,5 @@ check = "task lint && task type && task sec && task test"
 images = "cp -r docs/assets docs/pt-BR/"
 # The documentation site: English into site/, Portuguese into site/pt-BR. Needs --group docs.
 docs = "task images && zensical build --clean --strict && zensical build --clean --strict -f zensical.pt-BR.toml"
+# Release, stars and forks of the GitHub and PyPI icons in the header (needs network; GITHUB_TOKEN raises the limit).
+facts = "python -m zensical_folio.facts zensical.toml zensical.pt-BR.toml"
