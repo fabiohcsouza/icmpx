@@ -22,6 +22,7 @@ from ardor import (
     close_doc,
     export_chart,
     export_page,
+    notify,
     open_doc,
     quit_app,
     save_file,
@@ -77,7 +78,9 @@ OPTIONS = {
     "probes": "trace_probes",
     "resolve": "resolve_names",
 }
-SETTINGS = tuple(OPTIONS.values())
+SWITCHES = ("resolve_names", "notify_down")  # the settings that are on or off
+SETTINGS = (*OPTIONS.values(), "notify_down")
+DOWN_AFTER = 3  # lost rounds in a row before a host is reported
 
 
 class Session(State):
@@ -102,6 +105,8 @@ class Session(State):
     max_hops: int = 30
     probes: int = 3
     resolve: bool = True
+    view: str = "table"  # traceroute and MTR: "table" or "map"
+    down: tuple[str, ...] = ()  # ping: hosts already reported as not answering
     halt: threading.Event | None = None  # set by Stop, so the job leaves its pause at once (see jobs)
 
     @property
@@ -160,6 +165,11 @@ Recent = tuple[str, str, float, str, dict[str, Any] | None]  # tool, target, whe
 Saved = tuple[str, str]  # tool, target
 
 
+def has_chart(s: Session) -> bool:
+    """Whether the tab shows a chart now: the route map takes its place."""
+    return s.tool in CHARTS and (s.tool == "ping" or s.view == "table")
+
+
 class Icmp(State):
     palette: bool = False
     help: bool = False  # the shortcuts dialog
@@ -174,6 +184,7 @@ class Icmp(State):
     max_hops: int = 30
     trace_probes: int = 3
     resolve_names: bool = True
+    notify_down: bool = True  # a system notification when a pinged host stops answering
 
     sessions: tuple[Session, ...] = dataclasses.field(default_factory=lambda: (new_session(1, "ping"),))
     tabs: WorkspaceLayout = WorkspaceLayout(WorkspacePane(("1",), "1"))  # a session lives as long as its tab
@@ -299,7 +310,16 @@ class Icmp(State):
             return
         fn, args, started = job
         run = s.run + 1
-        changes = {"running": True, "error": "", "rows": (), "history": (), "addr": "", "run": run, "halt": halt}
+        changes = {
+            "running": True,
+            "error": "",
+            "rows": (),
+            "history": (),
+            "addr": "",
+            "down": (),
+            "run": run,
+            "halt": halt,
+        }
         self._put(s.id, started=started, began=time.time(), ended=0.0, **changes)
         guard = {"sid": s.id, "run": run}
         background(
@@ -344,6 +364,11 @@ class Icmp(State):
 
     # answers from the jobs: dropped when they raced with Stop, a restart or a close
 
+    def stop_run(self, *, sid: int, run: int) -> None:
+        """Stop from a notification: only the run it reported, not a later one in the same tab."""
+        if self._live(sid, run) is not None:
+            self.stop(sid)
+
     def _live(self, sid: int, run: int) -> Session | None:
         s = self.find(sid)
         return s if s is not None and s.running and s.run == run else None
@@ -354,10 +379,35 @@ class Icmp(State):
         if s.tool == "ping":
             history = (*s.history, tuple(None if r is None else r.rtt for _, _, r, _ in item))[-MAX_ROUNDS:]
             self._put(sid, rows=tuple((host, addr, stats) for host, addr, _, stats in item), history=history)
+            self._watch(sid)
         elif s.tool == "trace":
             self._put(sid, rows=(*s.rows, item))
         else:
             self._put(sid, addr=item[0], rows=item[1])
+
+    def _watch(self, sid: int) -> None:
+        """Report a host that stopped answering, and again when it is back."""
+        if not self.notify_down or (s := self.find(sid)) is None or len(s.history) < DOWN_AFTER:
+            return
+        down = set(s.down)
+        for (host, addr, _), column in zip(s.rows, zip(*s.history[-DOWN_AFTER:], strict=True), strict=True):
+            if addr is None:
+                continue
+            key = f"down-{sid}-{zlib.crc32(host.encode()):08x}"
+            name, show = host[:60], partial(Icmp.show, sid=sid)
+            if host not in down and all(rtt is None for rtt in column):
+                down.add(host)
+                notify(
+                    f"{name} stopped answering",
+                    f"No reply to the last {DOWN_AFTER} requests.",
+                    key=key,
+                    on_click=show,
+                    actions=[("Stop ping", partial(Icmp.stop_run, sid=sid, run=s.run))],
+                )
+            elif host in down and column[-1] is not None:
+                down.discard(host)
+                notify(f"{name} is answering again", key=key, on_click=show)
+        self._put(sid, down=tuple(down))
 
     def done(self, _result: None, *, sid: int, run: int) -> None:
         if self._live(sid, run):
@@ -369,6 +419,10 @@ class Icmp(State):
             self._put(sid, error=jobs.describe(exc))
             if (s := self.find(sid)) is not None:
                 self._remember(s)
+
+    def set_view(self, view: str, *, sid: int) -> None:
+        if view in ("table", "map") and self.find(sid) is not None:
+            self._put(sid, view=view)
 
     # recent runs and saved targets
 
@@ -460,7 +514,7 @@ class Icmp(State):
         toast(f"Saved {path}", tone="success")
 
     def save_chart(self, sid: int | None = None) -> None:
-        if (s := self.session() if sid is None else self.find(sid)) is None or s.tool not in CHARTS or not s.rows:
+        if (s := self.session() if sid is None else self.find(sid)) is None or not has_chart(s) or not s.rows:
             toast("No chart in this tab yet", tone="warning")
             return
         export_chart(f"chart-{s.id}", name=f"icmpx-{s.tool}-{s.id}.png")
@@ -599,7 +653,7 @@ def _entry(value: Any) -> Saved | None:
 
 def _setting(name: str, value: Any) -> Any:
     """A stored setting in the type and range the dialog gives it, or None."""
-    if name == "resolve_names":
+    if name in SWITCHES:
         return value if isinstance(value, bool) else None
     if not _number(value):
         return None

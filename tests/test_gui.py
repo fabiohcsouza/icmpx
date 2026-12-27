@@ -20,7 +20,7 @@ from ardor.testing import Tester
 from icmpx import Hop, Reply, Stats, gui
 from icmpx.gui import jobs, state
 from icmpx.gui.commands import KEYS
-from icmpx.gui.state import Session, entry_key, new_session, restore
+from icmpx.gui.state import Session, entry_key, has_chart, new_session, restore
 from icmpx.gui.tab import chart_ms, worst_loss
 
 WAIT_S = 5.0
@@ -514,12 +514,7 @@ def test_a_started_tab_draws_with_no_rows(tool: str, changes: dict[str, Any]) ->
     t = Tester(gui.build_app(gui.Icmp(sessions=(x,))))
     figures = [row.children[1].props["text"] for row in t.find("strip").children[1:]]
     t.close()
-    expected = {
-        "ping": ["0", "0", "0%", "--", "--", "--"],
-        "trace": ["0"],
-        "mtr": ["0", "not reached", "--", "--"],
-    }
-    assert figures == [*expected[tool], "0:00"]
+    assert figures == ["0:00"]  # no zeros that would read as a good result
 
 
 def test_a_quick_target_fills_the_tab_and_starts(tester: Tester[gui.Icmp]) -> None:
@@ -926,3 +921,53 @@ def test_a_new_app_restores_what_the_last_one_left_on_disk(tester: Tester[gui.Ic
         assert not current(second.state).running
     finally:
         second.close()
+
+
+def test_a_host_that_stops_answering_is_reported_once_and_again_when_back(
+    tester: Tester[gui.Icmp], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    answering = threading.Event()
+    probe = FakeClient.probe
+
+    def flaky(client: FakeClient, target: str, **kwargs: Any) -> Reply:
+        return probe(client, target, **kwargs) if answering.is_set() else Reply(target, 0)
+
+    monkeypatch.setattr(FakeClient, "probe", flaky)
+    tester.type("target-1", "192.0.2.1")
+    press(tester, "start-1")
+    wait_for(tester, lambda s: bool(current(s).down))
+    answering.set()
+    wait_for(tester, lambda s: not current(s).down)
+    press(tester, "stop-1")
+    titles = [title for title, _ in tester.notifications]
+    assert titles == ["192.0.2.1 stopped answering", "192.0.2.1 is answering again"]
+
+
+@pytest.mark.parametrize("tool", ["trace", "mtr"])
+def test_the_route_map_has_one_card_per_hop(tester: Tester[gui.Icmp], tool: str) -> None:
+    sid = open_tool(tester, tool)
+    press(tester, f"start-{sid}")
+    wait_for(tester, lambda s: len(current(s).rows) == len(HOPS))
+    if tool == "mtr":
+        press(tester, f"stop-{sid}")
+    tester.settle()
+    tester.change(f"view-{sid}", "map")
+    nodes = tester.find(f"map-{sid}").props["nodes"]
+    assert [n.get("status") for n in nodes] == ["success", None, "success"]
+
+
+def test_an_old_notification_does_not_stop_a_later_run(tester: Tester[gui.Icmp]) -> None:
+    tester.type("target-1", "192.0.2.1")
+    press(tester, "start-1")
+    old = current(tester.state).run
+    press(tester, "stop-1")
+    press(tester, "start-1")
+    tester.state.stop_run(sid=1, run=old)
+    assert current(tester.state).running
+    press(tester, "stop-1")
+
+
+def test_the_route_map_has_no_chart_to_save() -> None:
+    assert not has_chart(new_session(1, "mtr").set(view="map"))
+    assert has_chart(new_session(1, "mtr"))
+    assert has_chart(new_session(1, "ping").set(view="map"))  # a tab that changed tool keeps its chart

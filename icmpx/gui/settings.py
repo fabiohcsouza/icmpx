@@ -33,6 +33,13 @@ def settings_dialog(s: Icmp):
             on_change=partial(Icmp.set_setting, name="resolve_names"),
             key="resolve",
         )
+        yield Switch(
+            s.notify_down,
+            "Notify when a host stops answering",
+            description="A system notification during a ping.",
+            on_change=partial(Icmp.set_setting, name="notify_down"),
+            key="notify",
+        )
         yield Separator()
         yield ToggleGroup(
             s.theme,

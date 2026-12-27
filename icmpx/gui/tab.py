@@ -12,6 +12,9 @@ from ardor import (
     Column,
     DropdownMenu,
     Empty,
+    FlowEdge,
+    FlowEditor,
+    FlowNode,
     Input,
     Kbd,
     LineChart,
@@ -31,7 +34,7 @@ from ardor import (
 from icmpx import Stats
 
 from .jobs import MtrRow
-from .state import CHARTS, OPTIONS, RANGES, TOOLS, Icmp, Session, totals
+from .state import OPTIONS, RANGES, TOOLS, Icmp, Session, has_chart, totals
 
 CHART_ASPECT = 5  # width:height of the charts: the table below keeps most of the height
 ROW_HEIGHT = 32
@@ -69,11 +72,16 @@ def _stats_row(name: str, s: Stats) -> dict[str, Any]:
 # names and addresses share the space left, never below what they need to be read: then the table scrolls sideways
 ADDRESS_WIDTH = "minmax(8rem, 1fr)"
 HOST_WIDTH = "minmax(10rem, 2fr)"
+NAME_WIDTH = "minmax(10rem, 1fr)"  # a pinged host, read whole
 PROBE_REM = 4.5  # one "123.4 ms" of a traceroute hop
+# loss and average sit beside the name, so a narrow pane shows them without scrolling
+MAIN_COLUMNS = [
+    TableColumn("loss", "Loss", width=64, align="right"),
+    TableColumn("avg", "Avg", width=80, align="right"),
+]
 STATS_COLUMNS = [
     TableColumn("sent", "Sent", width=64, align="right"),
-    TableColumn("loss", "Loss", width=64, align="right"),
-    *(TableColumn(name, title, width=80, align="right") for name, title in TIMES),
+    *(TableColumn(name, title, width=80, align="right") for name, title in TIMES if name != "avg"),
 ]
 
 
@@ -85,7 +93,7 @@ def tab_view(x: Session):
         if x.error:
             yield Alert(f"{x.title} failed", x.error, tone="destructive", icon="circle-alert", key="error")
         if x.rows:
-            yield RESULTS[x.tool](x)
+            yield route_map(x) if x.view == "map" and x.tool != "ping" else RESULTS[x.tool](x)
         elif x.running:
             with Row(gap=2, key="waiting"):
                 yield Spinner()
@@ -136,7 +144,7 @@ def actions(x: Session) -> list[MenuItem | MenuSeparator]:
             "Save chart as PNG",
             partial(Icmp.save_chart, sid=x.id),
             icon="image-down",
-            disabled=nothing or x.tool not in CHARTS,
+            disabled=nothing or not has_chart(x),
         ),
         MenuItem("Save window as PNG", Icmp.save_page, icon="camera"),
         MenuSeparator(),
@@ -207,8 +215,17 @@ def status_strip(x: Session):
     state, tone = ("Running", "success") if x.running else ("Failed", "destructive") if x.error else ("Done", "default")
     with Row(gap=4, align="center", wrap=True, cls="strip", key="strip"):
         yield Badge(state, tone=tone, dot=tone != "default", key="state")
-        yield from FIGURES[x.tool](x)
+        if x.rows:  # no answer yet: zeros would read as a good result
+            yield from FIGURES[x.tool](x)
         yield _pair("Elapsed", _elapsed(x.elapsed))
+        if x.tool != "ping" and x.rows:
+            yield ToggleGroup(
+                x.view,
+                [("table", "Table", "table"), ("map", "Map", "waypoints")],
+                required=True,
+                on_change=partial(Icmp.set_view, sid=x.id),
+                key=f"view-{x.id}",
+            )
 
 
 def _ping_figures(x: Session):
@@ -286,8 +303,9 @@ def ping_results(x: Session):
     )
     rows = tuple({**_stats_row(host, st), "addr": addr or "cannot resolve"} for host, addr, st in x.rows)
     columns = [
-        TableColumn("name", "Host", width=ADDRESS_WIDTH),
-        TableColumn("addr", "Address", width=ADDRESS_WIDTH),
+        TableColumn("name", "Host", width=NAME_WIDTH),
+        *MAIN_COLUMNS,
+        TableColumn("addr", "Address", width="minmax(7rem, 1fr)"),
         *STATS_COLUMNS,
     ]
     yield Table(rows, columns=columns, row_height=ROW_HEIGHT, grow=True, key=f"table-{x.id}")
@@ -317,11 +335,49 @@ def mtr_results(x: Session):
     columns = [
         TableColumn("ttl", "Hop", width=56, align="right"),
         TableColumn("name", "Address", width=ADDRESS_WIDTH),
+        *MAIN_COLUMNS,
         TableColumn("host", "Hostname", width=HOST_WIDTH),
         *STATS_COLUMNS,
     ]
     # Last hidden: room for the address and the hostname
     yield Table(rows, columns=columns, hidden=("last",), row_height=ROW_HEIGHT, grow=True, key=f"table-{x.id}")
+
+
+MAP_COLUMNS = 4
+MAP_STEP = (260, 110)  # px between hops: across, down
+
+
+def _hops(x: Session):
+    """Each hop of a traceroute or MTR as (ttl, name, loss in %, average RTT)."""
+    if x.tool == "mtr":
+        for ttl, addr, host, st in x.rows:
+            yield ttl, host or addr, st.loss, st.avg
+        return
+    for h in x.rows:
+        times = [r.rtt for r in h.replies if r.rtt is not None]
+        loss = 100 * (len(h.replies) - len(times)) / len(h.replies)
+        yield h.ttl, h.hostname or h.addr or "*", loss, sum(times) / len(times) if times else None
+
+
+def route_map(x: Session):
+    """The route as linked cards, left to right: red where packets were lost, plain where the hop is silent."""
+    across, down = MAP_STEP
+    nodes, edges = [], []
+    for i, (ttl, name, loss, avg) in enumerate(_hops(x)):
+        nodes.append(
+            FlowNode(
+                f"hop-{ttl}",
+                name,
+                (i % MAP_COLUMNS) * across,
+                (i // MAP_COLUMNS) * down,
+                icon="router",
+                description=f"Hop {ttl} · {loss:.0f}% loss · {_ms(avg)}",
+                status=None if avg is None else "error" if loss else "success",
+            )
+        )
+        if i:
+            edges.append(FlowEdge(f"to-{ttl}", nodes[i - 1].id, nodes[i].id))
+    yield FlowEditor(nodes, edges, readonly=True, grow=True, label="Route map", key=f"map-{x.id}")
 
 
 RESULTS = {"ping": ping_results, "trace": trace_results, "mtr": mtr_results}

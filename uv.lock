@@ -410,7 +410,7 @@ wheels = [
 
 [[package]]
 name = "icmpx"
-version = "0.2.16"
+version = "0.2.17"
 source = { editable = "." }
 dependencies = [
     { name = "tuitela" },
@@ -438,7 +438,7 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "pyardor", marker = "python_full_version >= '3.14' and extra == 'desktop'", specifier = ">=0.0.59" },
+    { name = "pyardor", marker = "python_full_version >= '3.14' and extra == 'desktop'", specifier = ">=0.0.66" },
     { name = "tuitela", specifier = ">=0.3.10" },
 ]
 provides-extras = ["desktop"]

@@ -50,6 +50,8 @@ resultados de novo.
 | levar os resultados                    | File: Export results as CSV, gráfico ou janela em PNG |
 | achar qualquer ação                    | `Ctrl+K`                                              |
 | mudar a aparência                      | o botão de tema e o de paleta no topo                 |
+| ver a rota como um desenho             | Map, numa aba Traceroute ou MTR                       |
+| saber quando um host se cala           | uma notificação do sistema durante o ping             |
 
 ## Traceroute
 
@@ -62,6 +64,24 @@ Uma linha por salto, com o nome e as três sondas. `*` é uma sonda sem resposta
 === "Escuro"
 
     ![Interface desktop: traceroute até www.example.com, cinco saltos](assets/images/desktop-trace-dark.png)
+
+## Mapa da rota
+
+=== "Claro"
+
+    ![Interface desktop: o mapa da rota de um MTR](assets/images/desktop-map-light.png)
+
+=== "Escuro"
+
+    ![Interface desktop: o mapa da rota de um MTR](assets/images/desktop-map-dark.png)
+
+Map desenha cada salto como um cartão: verde sem perda, vermelho com perda, sem cor quando o salto não responde. Arraste para mover, `Ctrl` e a roda para o zoom.
+
+## Notificações
+
+Quando um host do ping fica três vezes seguidas sem responder, o sistema mostra uma notificação, com o botão Stop ping no Windows e no Linux, e outra quando o host volta. Dá para desligar em Settings.
+
+Numa janela estreita a barra lateral aberta some; o botão da barra traz os ícones de volta.
 
 ## Paleta de comandos
 
@@ -89,17 +109,17 @@ Com o que uma aba nova começa: timeout, payload, intervalo, saltos, sondas por 
 
 ## Teclas
 
-| Tecla         | Ação                                  |
-| ------------- | ------------------------------------- |
-| `Enter`       | iniciar, a partir do campo de destino |
-| `Ctrl+K`      | paleta de comandos                    |
-| `n`           | nova aba                              |
-| `s`           | iniciar ou parar a aba atual          |
-| `1`..`9`      | ir para uma aba                       |
-| `w`, `Ctrl+W` | fechar a aba atual                    |
-| `Ctrl+B`      | recolher a barra lateral em ícones    |
-| `,`           | configurações                         |
-| `Ctrl+Q`      | sair                                  |
+| Tecla                        | Ação                                      |
+| ---------------------------- | ----------------------------------------- |
+| `Enter`                      | iniciar, a partir do campo de destino     |
+| `Ctrl+K`                     | paleta de comandos                        |
+| `n`                          | nova aba                                  |
+| `s`                          | iniciar ou parar a aba atual              |
+| `1`..`9`                     | ir para uma aba                           |
+| `w`, `Ctrl+W`                | fechar a aba atual                        |
+| `Ctrl+B`                     | recolher a barra lateral em ícones        |
+| `,`                          | configurações                             |
+| `Ctrl+Q`                     | sair                                      |
 
 Teclas sem `Ctrl` não fazem nada enquanto você digita em um campo.
 
