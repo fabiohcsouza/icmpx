@@ -5,7 +5,7 @@ template: home.html
 home:
   buttons:
     - { label: "Começar", href: getting-started/ }
-    - { label: "Instalação", href: install/ }
+    - { label: "API", href: api/ }
     - { label: GitHub, href: "https://github.com/fabiohcsouza/icmpx" }
   terminal:
     - "$ uvx icmpx ping 127.0.0.1 -c 8"

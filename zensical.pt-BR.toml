@@ -18,20 +18,17 @@ nav = [
     { "Achar onde a rota fica lenta" = "guides/slow-route.md" },
     { "Usar os resultados em um script" = "guides/script.md" },
   ] },
-  { "Interfaces" = [
+  { "Referência" = [
+    { "API Python" = "api.md" },
     { "Linha de comando" = "cli.md" },
     { "Interface de terminal" = "terminal-ui.md" },
     { "Interface desktop" = "desktop-ui.md" },
-  ] },
-  { "Referência" = [
-    { "API Python" = "api.md" },
     { "Arquitetura" = "architecture.md" },
   ] },
   { "Projeto" = [
     { "Changelog" = "changelog.md" },
     { "Sobre" = "about.md" },
   ] },
-  { "GitHub" = "https://github.com/fabiohcsouza/icmpx" },
 ]
 
 [project.theme]
@@ -50,4 +47,4 @@ alternate = [
 mermaid = "assets/js/mermaid.min.js"
 github = "fabiohcsouza/icmpx"
 pypi = "icmpx"
-links = [{ name = "Documentação", href = "install/" }]
+links = [{ name = "Documentação", href = "install/" }, { name = "API", href = "api/" }]
