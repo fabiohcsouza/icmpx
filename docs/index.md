@@ -4,9 +4,9 @@ description: "ICMP ping and traceroute for Python on Linux, Windows and macOS, w
 template: home.html
 home:
   buttons:
-    - { label: "Get started", href: getting-started/ }
-    - { label: "API", href: api/ }
-    - { label: GitHub, href: "https://github.com/fabiohcsouza/icmpx" }
+    - { label: "Get started", href: getting-started/, icon: lucide/rocket }
+    - { label: "API", href: api/, icon: lucide/code }
+    - { label: GitHub, href: "https://github.com/fabiohcsouza/icmpx", icon: fontawesome/brands/github }
   terminal:
     - "$ uvx icmpx ping 127.0.0.1 -c 8"
     - "127.0.0.1 seq=1 ttl=64 rtt=0.50 ms"
