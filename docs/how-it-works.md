@@ -19,6 +19,13 @@ and `probe`, the command line, the terminal UI and the desktop UI all use it.
 
 `import icmpx` loads only the library.
 
+```text
+your script           --+
+command line          --+
+terminal UI           --+--> Client --+--> ICMP socket (Linux, macOS)
+desktop UI            --+             +--> Windows ICMP API
+```
+
 ## One probe
 
 A probe is one request and its answer. Ping, traceroute and MTR are all made of probes.
@@ -50,6 +57,12 @@ Every router lowers the TTL by one. The one that brings it to zero drops the pac
 It ends when the target answers, when an answer says the destination is unreachable, or at `max_hops`.
 MTR repeats that path, one probe per hop in each round, and keeps a `Stats` per hop. `Stats` holds only
 counters and sums, so a long run uses the same memory.
+
+```text
+Client -- TTL 1 --> router 1     time exceeded
+Client -- TTL 2 --> router 2     time exceeded
+Client -- TTL 3 --> target       echo reply
+```
 
 ## The two UIs
 

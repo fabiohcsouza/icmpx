@@ -13,7 +13,7 @@
 ICMP ping and traceroute for Python on Linux, Windows and macOS. Plain functions for scripts, a `Client`
 for loops, and a command line with a terminal UI and a desktop UI.
 
-[Português](https://github.com/fabiohcsouza/icmpx/blob/main/README-PT-BR.md) · [Architecture](https://github.com/fabiohcsouza/icmpx/blob/main/docs/architecture.md)
+[Documentation](https://fabiohcsouza.github.io/icmpx/) · [Português](https://github.com/fabiohcsouza/icmpx/blob/main/README-PT-BR.md) · [Architecture](https://github.com/fabiohcsouza/icmpx/blob/main/docs/architecture.md)
 
 ![The desktop UI in the dark theme, after a ping](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/gui.png)
 
