@@ -1,18 +1,18 @@
-# Maintainer: oornnery <https://github.com/oornnery>
+# Maintainer: fabiohcsouza <https://github.com/fabiohcsouza>
 # Installs the portable folder of the GitHub release; nothing is built here.
 pkgname=icmpx-bin
 pkgver=0.2.13
 pkgrel=1
 pkgdesc='ICMP ping, traceroute and MTR: command line, terminal and desktop UI'
 arch=('x86_64')
-url='https://github.com/oornnery/icmpx'
+url='https://github.com/fabiohcsouza/icmpx'
 license=('MIT')
 depends=('fontconfig' 'hicolor-icon-theme' 'libdrm' 'libglvnd' 'libpulse' 'libxkbcommon-x11'
          'wayland' 'xcb-util-cursor' 'xcb-util-keysyms' 'xcb-util-wm' 'zlib')
 provides=('icmpx')
 conflicts=('icmpx')
 options=('!strip' '!debug')
-_raw="https://raw.githubusercontent.com/oornnery/icmpx/v${pkgver}"
+_raw="https://raw.githubusercontent.com/fabiohcsouza/icmpx/v${pkgver}"
 source=(
   "${url}/releases/download/v${pkgver}/icmpx-${pkgver}-linux-x86_64.tar.gz"
   "icmpx-${pkgver}.desktop::${_raw}/packaging/icmpx.desktop"

@@ -6,7 +6,7 @@ UpgradeBehavior: install
 ReleaseDate: 2026-12-26
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/oornnery/icmpx/releases/download/v0.2.13/icmpx-0.2.13-x86_64.msi
+    InstallerUrl: https://github.com/fabiohcsouza/icmpx/releases/download/v0.2.13/icmpx-0.2.13-x86_64.msi
     InstallerSha256: AD6E6D8BBF131FD4241A1A7A5A08324F41732CAAFF4118F21E12558B5B4611D7
     ProductCode: '{39AFEE41-B475-4E70-A328-B2F89B30F5A7}'
     AppsAndFeaturesEntries:

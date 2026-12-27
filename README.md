@@ -1,23 +1,23 @@
 # icmpx
 
-[![lint](https://img.shields.io/github/actions/workflow/status/oornnery/icmpx/lint.yml?branch=main&label=lint)](https://github.com/oornnery/icmpx/actions/workflows/lint.yml)
-[![test](https://img.shields.io/github/actions/workflow/status/oornnery/icmpx/test.yml?branch=main&label=test)](https://github.com/oornnery/icmpx/actions/workflows/test.yml)
-[![release](https://img.shields.io/github/v/release/oornnery/icmpx)](https://github.com/oornnery/icmpx/releases/latest)
+[![lint](https://img.shields.io/github/actions/workflow/status/fabiohcsouza/icmpx/lint.yml?branch=main&label=lint)](https://github.com/fabiohcsouza/icmpx/actions/workflows/lint.yml)
+[![test](https://img.shields.io/github/actions/workflow/status/fabiohcsouza/icmpx/test.yml?branch=main&label=test)](https://github.com/fabiohcsouza/icmpx/actions/workflows/test.yml)
+[![release](https://img.shields.io/github/v/release/fabiohcsouza/icmpx)](https://github.com/fabiohcsouza/icmpx/releases/latest)
 [![PyPI](https://img.shields.io/pypi/v/icmpx)](https://pypi.org/project/icmpx/)
 [![Python](https://img.shields.io/pypi/pyversions/icmpx)](https://pypi.org/project/icmpx/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/icmpx)](https://pypistats.org/packages/icmpx)
 [![Total PyPI downloads](https://static.pepy.tech/badge/icmpx)](https://pepy.tech/project/icmpx)
-[![GitHub downloads](https://img.shields.io/github/downloads/oornnery/icmpx/total)](https://github.com/oornnery/icmpx/releases)
-[![license](https://img.shields.io/github/license/oornnery/icmpx)](https://github.com/oornnery/icmpx/blob/main/LICENSE)
+[![GitHub downloads](https://img.shields.io/github/downloads/fabiohcsouza/icmpx/total)](https://github.com/fabiohcsouza/icmpx/releases)
+[![license](https://img.shields.io/github/license/fabiohcsouza/icmpx)](https://github.com/fabiohcsouza/icmpx/blob/main/LICENSE)
 
 ICMP ping and traceroute for Python on Linux, Windows and macOS. Plain functions for scripts, a `Client`
 for loops, and a command line with a terminal UI and a desktop UI.
 
-[Português](https://github.com/oornnery/icmpx/blob/main/README-PT-BR.md) · [Architecture](https://github.com/oornnery/icmpx/blob/main/docs/architecture.md)
+[Português](https://github.com/fabiohcsouza/icmpx/blob/main/README-PT-BR.md) · [Architecture](https://github.com/fabiohcsouza/icmpx/blob/main/docs/architecture.md)
 
-![The desktop UI in the dark theme, after a ping](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/gui.png)
+![The desktop UI in the dark theme, after a ping](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/gui.png)
 
-![The terminal UI after a ping](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/tui.svg)
+![The terminal UI after a ping](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/tui.svg)
 
 ## Run without installing
 
@@ -56,14 +56,14 @@ winget install oornnery.icmpx
 On Arch Linux, with makepkg (`icmpx` is the terminal UI and the command line, `icmpx-gui` the desktop UI):
 
 ```bash
-curl -fsSL --create-dirs -o ~/icmpx-bin/PKGBUILD https://raw.githubusercontent.com/oornnery/icmpx/dev/packaging/aur/PKGBUILD
+curl -fsSL --create-dirs -o ~/icmpx-bin/PKGBUILD https://raw.githubusercontent.com/fabiohcsouza/icmpx/dev/packaging/aur/PKGBUILD
 ```
 
 ```bash
 makepkg -si -D ~/icmpx-bin
 ```
 
-The [latest release](https://github.com/oornnery/icmpx/releases/latest) has 64-bit builds with everything inside,
+The [latest release](https://github.com/fabiohcsouza/icmpx/releases/latest) has 64-bit builds with everything inside,
 desktop UI included:
 
 | System  | File        | How to use it                                                                            |
@@ -132,11 +132,11 @@ in a terminal, keeps the trend of the latest ones under them. `ctrl+c` stops ear
 
 A ping:
 
-![icmpx ping: a line per reply and the trend under them](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/cli-ping.svg)
+![icmpx ping: a line per reply and the trend under them](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/cli-ping.svg)
 
 A trace:
 
-![The icmpx trace table below the prompt](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/cli-trace.svg)
+![The icmpx trace table below the prompt](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/cli-trace.svg)
 
 The same trace sent to a pipe:
 
@@ -151,7 +151,7 @@ $ icmpx trace www.example.com | cat
 
 An MTR while it runs:
 
-![The icmpx mtr table below the prompt](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/cli-mtr.svg)
+![The icmpx mtr table below the prompt](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/cli-mtr.svg)
 
 ## Terminal UI
 
@@ -205,26 +205,26 @@ PNG. Settings, theme, colors and history are kept between runs. Built on [ardor]
 
 Dark is the default look of both UIs.
 
-| Desktop, light theme                                                                                       | Desktop, settings                                                                                          |
-| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| ![Desktop UI in the light theme](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/gui-light.png) | ![Desktop UI settings dialog](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/gui-settings.png) |
+| Desktop, light theme                                                                                           | Desktop, settings                                                                                              |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| ![Desktop UI in the light theme](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/gui-light.png) | ![Desktop UI settings dialog](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/gui-settings.png) |
 
-| Terminal, `catppuccin-latte` (light)                                                                      | Terminal, `gruvbox`                                                                                             |
-| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| ![Terminal UI in a light theme](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/tui-light.svg) | ![Terminal UI in the gruvbox theme](https://raw.githubusercontent.com/oornnery/icmpx/main/docs/tui-gruvbox.svg) |
+| Terminal, `catppuccin-latte` (light)                                                                          | Terminal, `gruvbox`                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| ![Terminal UI in a light theme](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/tui-light.svg) | ![Terminal UI in the gruvbox theme](https://raw.githubusercontent.com/fabiohcsouza/icmpx/main/docs/tui-gruvbox.svg) |
 
 The terminal UI ships 13 themes (`ctrl+t`): tokyo-night, catppuccin-mocha, gruvbox, nord, light, rose-pine,
 dracula, kanagawa, everforest, solarized-dark, solarized-light, catppuccin-latte and one-dark.
 
 ## Examples
 
-Runnable scripts in [`examples/`](https://github.com/oornnery/icmpx/tree/main/examples):
+Runnable scripts in [`examples/`](https://github.com/fabiohcsouza/icmpx/tree/main/examples):
 
-| Script                                                                                | What it shows                                            |
-| ------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| [`ping.py`](https://github.com/oornnery/icmpx/blob/main/examples/ping.py)             | `Client.ping` and printing each `Reply`                  |
-| [`traceroute.py`](https://github.com/oornnery/icmpx/blob/main/examples/traceroute.py) | `Client.traceroute` and printing each `Hop`              |
-| [`monitor.py`](https://github.com/oornnery/icmpx/blob/main/examples/monitor.py)       | several hosts in a loop, with `Stats` per host on Ctrl+C |
+| Script                                                                                    | What it shows                                            |
+| ----------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| [`ping.py`](https://github.com/fabiohcsouza/icmpx/blob/main/examples/ping.py)             | `Client.ping` and printing each `Reply`                  |
+| [`traceroute.py`](https://github.com/fabiohcsouza/icmpx/blob/main/examples/traceroute.py) | `Client.traceroute` and printing each `Hop`              |
+| [`monitor.py`](https://github.com/fabiohcsouza/icmpx/blob/main/examples/monitor.py)       | several hosts in a loop, with `Stats` per host on Ctrl+C |
 
 ```bash
 uv run python examples/monitor.py 1.1.1.1 8.8.8.8
@@ -253,8 +253,8 @@ skips the ping socket and always uses a raw socket.
 
 ## Development
 
-[Architecture](https://github.com/oornnery/icmpx/blob/main/docs/architecture.md) explains how the code is laid out and how a probe works.
-[Design](https://github.com/oornnery/icmpx/blob/main/DESIGN.md) has the rules of the two interfaces.
+[Architecture](https://github.com/fabiohcsouza/icmpx/blob/main/docs/architecture.md) explains how the code is laid out and how a probe works.
+[Design](https://github.com/fabiohcsouza/icmpx/blob/main/DESIGN.md) has the rules of the two interfaces.
 
 ```bash
 uv sync                  # install dependencies, including the dev group
@@ -287,4 +287,4 @@ uv build                 # sdist and wheel in dist/
 
 ## License
 
-MIT. See [LICENSE](https://github.com/oornnery/icmpx/blob/main/LICENSE).
+MIT. See [LICENSE](https://github.com/fabiohcsouza/icmpx/blob/main/LICENSE).

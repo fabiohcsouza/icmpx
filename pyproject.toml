@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["tuitela>=0.3.10"]
 authors = [
-    {name = "oornnery"}
+    {name = "fabiohcsouza"}
 ]
 license = "MIT"
 keywords = ["icmp", "ping", "traceroute", "networking", "tui", "desktop"]
@@ -32,9 +32,9 @@ desktop = ["pyardor>=0.0.55; python_version >= '3.14'"]
 icmpx = "icmpx.__main__:main"
 
 [project.urls]
-"Changelog" = "https://github.com/oornnery/icmpx/blob/main/CHANGELOG.md"
-"Source" = "https://github.com/oornnery/icmpx"
-"Tracker" = "https://github.com/oornnery/icmpx/issues"
+"Changelog" = "https://github.com/fabiohcsouza/icmpx/blob/main/CHANGELOG.md"
+"Source" = "https://github.com/fabiohcsouza/icmpx"
+"Tracker" = "https://github.com/fabiohcsouza/icmpx/issues"
 
 [build-system]
 requires = ["setuptools>=77"]
