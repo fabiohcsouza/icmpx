@@ -86,6 +86,54 @@ The route again and again, with loss and latency per hop. Piped, it prints the f
      1  127.0.0.1     0%     3    0.2    0.2    0.2    0.2    0.0
     ```
 
+## Everyday uses
+
+Is the host up? The exit status answers, so the output can go.
+
+```bash
+icmpx ping 1.1.1.1 -c 1 > /dev/null && echo up || echo down
+```
+
+A faster ping, with a bigger payload:
+
+=== "Command"
+
+    ```bash
+    icmpx ping 127.0.0.1 -c 4 -i 0.2 -s 56
+    ```
+
+=== "Output"
+
+    ```text
+    127.0.0.1 seq=1 ttl=64 rtt=0.11 ms
+    127.0.0.1 seq=2 ttl=64 rtt=0.14 ms
+    127.0.0.1 seq=3 ttl=64 rtt=0.15 ms
+    127.0.0.1 seq=4 ttl=64 rtt=0.14 ms
+    4 sent, 4 received, 0% loss, min/avg/max/stdev = 0.11/0.14/0.15/0.01 ms
+    ```
+
+A host that does not answer:
+
+=== "Command"
+
+    ```bash
+    icmpx ping 192.0.2.1 -c 2 -i 0.2 -W 0.5
+    ```
+
+=== "Output"
+
+    ```text
+    192.0.2.1 seq=1 timeout
+    192.0.2.1 seq=2 timeout
+    2 sent, 0 received, 100% loss
+    ```
+
+Keep a route report in a file, with 100 rounds:
+
+```bash
+icmpx mtr 1.1.1.1 -c 100 > route.txt
+```
+
 ## Exit status
 
 | Command | 0 when                  |
