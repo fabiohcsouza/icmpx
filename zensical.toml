@@ -66,4 +66,4 @@ alternate = [
 mermaid = "assets/js/mermaid.min.js"
 github = "fabiohcsouza/icmpx"
 pypi = "icmpx"
-links = [{ name = "Docs", href = "install/" }, { name = "API", href = "api/" }]
+links = [{ name = "Docs", href = "install/" }, { name = "API", href = "api/" }, { name = "About", href = "about/" }]
