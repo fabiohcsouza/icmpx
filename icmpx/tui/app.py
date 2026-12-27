@@ -30,7 +30,7 @@ from tuitela import (
 
 from . import store
 from .settings import open_look, open_settings
-from .state import MAX_TABS, OWN_LOOKS, SHORT_HEIGHT, TOOLS, State, opts
+from .state import MAX_TABS, SHORT_HEIGHT, TOOLS, State, opts
 from .update import (
     clear,
     clear_history,
@@ -48,7 +48,7 @@ from .update import (
     themed,
     toggle_side,
 )
-from .view import BOX_ROWS, RAIL_WIDTH, SIDE_WIDTH, footer, rail, save_report, sidebar, tabs, view
+from .view import BOX_ROWS, RAIL_WIDTH, SIDE_WIDTH, footer, rail, save_report, sidebar, sign, tabs, view
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -174,24 +174,28 @@ VERSION = _version()
 
 def _status(m: State) -> Text:
     running = sum(s.running for s in m.tabs)
-    return Text(("● ", "$success"), f"{running} running") if running else Text("● Idle", style="$muted")
+    dot = f"{sign(m, 'on')} "
+    return Text((dot, "$success"), f"{running} running") if running else Text(f"{dot}Idle", style="$muted")
 
 
-def _side_button() -> Clickable:
-    return Clickable(Text("◧"), on_click=toggle_side, tip=f"sidebar ({SIDE_KEY})", key="toggle-side")
+def _side_button(m: State) -> Clickable:
+    return Clickable(Text(sign(m, "sidebar")), on_click=toggle_side, tip=f"sidebar ({SIDE_KEY})", key="toggle-side")
 
 
-def _theme_button() -> Clickable:
-    return Clickable(Text("◐"), on_click=pick_theme, tip=f"theme ({THEME_KEY})", key="theme")
+def _theme_button(m: State) -> Clickable:
+    return Clickable(Text(sign(m, "theme")), on_click=pick_theme, tip=f"theme ({THEME_KEY})", key="theme")
 
 
 def _search_text(room: int) -> str:
     return next((text for text in SEARCHES if len(text) <= room), SEARCHES[-1])
 
 
-def _search(room: int) -> Clickable:
+def _search(m: State, room: int) -> Clickable:
     """The field that opens the palette, as wide as `room` allows."""
-    text = Text(_search_text(room), style="$muted on $surface", wrap=False)
+    found = _search_text(room)
+    if m.icons == "ascii":
+        found = m.signs(found.replace("…", "."))  # "Commands." reads better than the tilde of a cut text
+    text = Text(found, style="$muted on $surface", wrap=False)
     return Clickable(text, on_click=press, value=PALETTE_KEY, tip="every command", key="search")
 
 
@@ -201,8 +205,8 @@ def header(m: State, width: int) -> Box:
     status = _status(m)
     room = width - len("◧icmpx◐") - HEADER_GAPS - len(status.plain)
     fits = len(f" · {VERSION}") <= room - len(_search_text(room))
-    right = status, _theme_button()
-    bar = Header("icmpx", VERSION if fits else None, left=_side_button(), center=_search(room), right=right)
+    right = status, _theme_button(m)
+    bar = Header("icmpx", VERSION if fits else None, left=_side_button(m), center=_search(m, room), right=right)
     return Box(bar, padding=(0, 1), width=width)
 
 
@@ -210,7 +214,8 @@ def toolbar(m: State, width: int) -> Box:
     """The header without the name, over the page: the sidebar beside it has the name."""
     status = _status(m)
     room = width - len("◧ │ ◐") - HEADER_GAPS - len(status.plain)
-    parts = _side_button(), Text("│", style="$border"), _search(room), Spacer(), status, _theme_button()
+    divider = Text(sign(m, "divider"), style="$border")
+    parts = _side_button(m), divider, _search(m, room), Spacer(), status, _theme_button(m)
     return Box(Row(*parts, gap=1), padding=(0, 1), width=width)
 
 
@@ -263,8 +268,8 @@ def make(model: State | None = None, file: Path | None = None) -> App:
         model = model.set(tabs=(model.tabs[0].set(opts=opts(model.prefs)), *model.tabs[1:]))
     if model.menu is None:
         model = model.set(menu=MenuState(items=MENUS, horizontal=True))
-    kept = {key: value for key, value in model.looks if key not in OWN_LOOKS}
-    looks: dict[str, Any] = {"input": "box", "tabs": "box"} | kept  # unless the user picked other looks
+    # boxes, unless the user picked other looks
+    looks: dict[str, Any] = {"input": "box", "tabs": "box"} | store.library(model.looks)
     # the values were checked against the options tuitela accepts when the file was read (`store._looks`)
     init = [fx.look(theme=model.theme or None, **looks), fx.focus("tabs.0.host")]
     return App(model, update, screen, keys=keys, init=init, hover=True)

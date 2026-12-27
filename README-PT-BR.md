@@ -183,7 +183,7 @@ Feita com [tuitela](https://pypi.org/project/tuitela/).
 | `ctrl+t`                | seletor de tema                                                        |
 | `f1`                    | teclas                                                                 |
 | `f2`                    | configurações: os padrões de uma aba nova                              |
-| `f3`                    | aparência: tema, bordas, abas, campos, tamanho dos ícones, espaçamento |
+| `f3`                    | aparência: tema, bordas, abas, campos, ícones, espaçamento             |
 | `ctrl+q`, `ctrl+c`      | sai                                                                    |
 
 ## Interface desktop

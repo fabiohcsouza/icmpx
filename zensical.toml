@@ -1,0 +1,66 @@
+# The documentation site, English. Portuguese: zensical.pt-BR.toml. Build both: uv run --group docs task docs
+[project]
+site_name = "icmpx"
+site_description = "ICMP ping and traceroute for Python, with a command line, a terminal UI and a desktop UI."
+site_url = "https://fabiohcsouza.github.io/icmpx/"
+docs_dir = "docs"
+site_dir = "site"
+# docs/ also holds files of the repository: only the pages listed here go to the site.
+exclude_docs = """
+/*.md
+/*.png
+/*.svg
+/pt-BR/
+!/index.md
+!/install.md
+!/getting-started.md
+!/permissions.md
+!/troubleshooting.md
+!/command-line.md
+!/terminal-ui.md
+!/desktop-ui.md
+!/api.md
+!/how-it-works.md
+"""
+nav = [
+  { "Home" = "index.md" },
+  { "Get started" = [
+    { "Install" = "install.md" },
+    { "Getting started" = "getting-started.md" },
+    { "Permissions" = "permissions.md" },
+    { "Troubleshooting" = "troubleshooting.md" },
+  ] },
+  { "Tutorials" = [
+    { "Monitor several hosts" = "tutorials/monitor-hosts.md" },
+    { "Find where a route gets slow" = "tutorials/slow-route.md" },
+    { "Use results in a script" = "tutorials/script.md" },
+  ] },
+  { "Interfaces" = [
+    { "Command line" = "command-line.md" },
+    { "Terminal UI" = "terminal-ui.md" },
+    { "Desktop UI" = "desktop-ui.md" },
+  ] },
+  { "Reference" = [
+    { "Python API" = "api.md" },
+    { "Architecture" = "how-it-works.md" },
+    { "Changelog" = "https://github.com/fabiohcsouza/icmpx/blob/main/CHANGELOG.md" },
+  ] },
+  { "GitHub" = "https://github.com/fabiohcsouza/icmpx" },
+]
+
+[project.theme]
+name = "folio"
+custom_dir = "overrides"
+language = "en"
+
+[project.extra]
+generator = false
+alternate = [
+  { name = "English", link = "/icmpx/", lang = "en" },
+  { name = "Português", link = "/icmpx/pt-BR/", lang = "pt-BR" },
+]
+
+[project.extra.folio]
+github = "fabiohcsouza/icmpx"
+pypi = "icmpx"
+links = [{ name = "Docs", href = "install/" }]

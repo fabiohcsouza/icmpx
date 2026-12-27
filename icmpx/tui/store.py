@@ -26,6 +26,7 @@ from .state import (
     MAX_HISTORY,
     MAX_HOSTS,
     MAX_SAVED,
+    OWN_LOOKS,
     TOOLS,
     Entry,
     Kept,
@@ -81,7 +82,7 @@ def _options(o: Opts) -> dict[str, Any]:
 
 
 def _points(replies: tuple[Reply, ...]) -> list[float | None]:
-    """A line of the chart: ms in the six digits its axis shows, None for a lost probe."""
+    """A line of the chart: ms in six digits, None for a lost probe."""
     return [None if r.rtt is None else float(f"{r.rtt:.6g}") for r in replies[-MAX_POINTS:]]
 
 
@@ -225,6 +226,22 @@ def _read(file: Path) -> dict[str, Any]:
     return data if isinstance(data, dict) else {}
 
 
+def _theme(data: dict[str, Any]) -> str:
+    theme = data.get("theme")
+    return theme if isinstance(theme, str) and theme in THEMES else ""
+
+
+def library(looks: tuple[tuple[str, Any], ...]) -> dict[str, Any]:
+    """The kept Look settings tuitela draws."""
+    return {key: value for key, value in looks if key not in OWN_LOOKS}
+
+
+def saved_look(file: Path) -> tuple[str, dict[str, Any]]:
+    """The theme ("": none) and tuitela's looks `file` keeps, checked as `load` does. Reads only."""
+    data = _read(file)
+    return _theme(data), library(_looks(data.get("looks")))
+
+
 def _keys(entries: tuple[Entry, ...]) -> set[tuple[str, str]]:
     return {(e.kind, e.target) for e in entries}
 
@@ -232,7 +249,6 @@ def _keys(entries: tuple[Entry, ...]) -> set[tuple[str, str]]:
 def load(file: Path, m: State) -> State:
     """`m` with what `file` keeps. A missing, unreadable or malformed file keeps the defaults."""
     data = _read(file)
-    theme = data.get("theme")
     history, saved = _entries(data.get("history"), MAX_HISTORY), _entries(data.get("saved"), MAX_SAVED)
     with _lock:
         _known[str(file)] = (_keys(history), _keys(saved))
@@ -241,7 +257,7 @@ def load(file: Path, m: State) -> State:
         history=history,
         saved=saved,
         prefs=_prefs(data.get("prefs")),
-        theme=theme if theme in tuple(THEMES) else "",
+        theme=_theme(data),
         looks=_looks(data.get("looks")),
     )
 

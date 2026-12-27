@@ -1271,6 +1271,18 @@ def test_a_short_terminal_shows_several_mtr_hops() -> None:
     assert screen.count("192.0.2.1  ") >= 5
 
 
+@pytest.mark.parametrize("tool", [Ping, Mtr])
+def test_the_latency_axis_has_two_decimals_like_the_table(tool: type[Ping] | type[Mtr]) -> None:
+    line = (Reply("192.0.2.1", 0, addr="192.0.2.1", rtt=5.221254, type=ECHO_REPLY),)
+    tally = update.Tally(addr="192.0.2.1", stats=Stats().add(line[0]))
+    results: dict[str, Any] = {"tallies": (("192.0.2.1", tally),), "history": (line,)} if tool is Ping else {
+        "hops": (tally,), "end": 1, "trail": line}  # fmt: skip
+    screen = Tester(app.make(one(tool(started=1.0, ended=2.0, target="192.0.2.1", **results))), cmds=True).screen()
+
+    assert "5.22" in screen
+    assert "5.2212" not in screen
+
+
 def test_the_keys_dialog_reaches_its_last_line_on_a_short_terminal() -> None:
     t = Tester(
         app.make(State(tabs=tuple(Ping(id=i, started=1.0) for i in range(MAX_TABS)), next_id=MAX_TABS)),
@@ -1343,3 +1355,103 @@ def test_the_store_file_lives_in_the_platforms_config_dir(
     monkeypatch.setenv("XDG_CONFIG_HOME", xdg)
 
     assert store.path() == store.Path.home() / expected / "tui.json"
+
+
+# ------------------------------------------------------------ the Look reaches the request bar and the signs
+
+
+@pytest.mark.parametrize("look_", ["box", "plain", "underline", "filled"])
+@pytest.mark.parametrize("width", [100, 160])
+def test_the_tool_and_names_fields_follow_the_input_look(look_: str, width: int) -> None:
+    t = Tester(app.make(one(Mtr(), looks=(("input", look_),), side=False)), (width, 34), cmds=True)
+
+    screen = t.screen()
+    boxed = look_ == "box"
+    assert ("─ tool " in screen, "─ names " in screen) == (boxed, boxed)
+    assert "tool " in screen
+    assert "names " in screen
+    assert "[ Start ]" in screen  # the row still fits
+    t.click(text="▾")
+    t.click(text="Traceroute")
+    assert t.model.tool.kind == "trace"
+
+
+@pytest.mark.parametrize("look_", ["plain", "underline", "filled"])
+def test_a_started_tab_names_its_tool_without_a_box(look_: str, fake: Callable[..., list[Any]]) -> None:
+    fake(limit=1)
+    t = drive(one(LOCAL, looks=(("input", look_),)))
+
+    t.press("ctrl+r")
+
+    assert "─ tool " not in t.screen()
+    assert "tool Ping" in t.screen()
+
+
+ASCII_GONE = set("∿→≡↺◐✦⚙◧●○⌕…·▀▄━")
+
+
+def own_text(screen: str) -> str:
+    """The screen without what tuitela separates with "·": the footer and the header's version."""
+    return "\n".join(screen.splitlines()[:-1]).replace(f"· {app.VERSION}", "")
+
+
+LONG = "a-very-long-name.of-a-host.example"
+
+
+@pytest.mark.parametrize(("size", "side"), [((130, 36), False), ((130, 36), True), ((60, 24), False)])
+def test_the_ascii_icons_replace_every_sign_of_the_app(
+    size: tuple[int, int], side: bool, fake: Callable[..., list[Any]]
+) -> None:
+    fake(limit=2)
+    looks = (("icons", "ascii"), ("border", "ascii"), ("tabs", "box"))
+    saved = (Entry(target=LONG),)
+    t = Tester(app.make(one(Ping(host=Field(LONG)), looks=looks, side=side, saved=saved)), size, cmds=True)
+    ready = t.screen()
+
+    t.press("ctrl+r")
+
+    # its charts draw with the first three, and tuitela ends a line it cuts with the last
+    assert not (ASCII_GONE - {"▀", "▄", "━", "…"}) & set(own_text(t.screen()))
+    assert not ASCII_GONE & set(own_text(ready))  # no chart, nothing cut
+    assert "~" in t.screen()  # the tab label's cut
+    assert "━ " not in t.screen()  # the chart's legend
+    assert "* Idle" in ready
+
+
+def test_the_ascii_icons_still_work_folded() -> None:
+    t = Tester(app.make(State(looks=(("icons", "ascii"),), side=False)), (130, 36), cmds=True)
+
+    assert "\\ /" in t.screen()
+    t.click("rail-alt+m")
+
+    assert t.model.tool.kind == "mtr"
+
+
+def test_the_ascii_icons_are_kept_between_runs(tmp_path: Path) -> None:
+    file = tmp_path / "tui.json"
+    file.write_text('{"looks": {"icons": "ascii"}}', encoding="utf-8")
+
+    assert app.make(file=file).model.icons == "ascii"
+    assert store.saved_look(file) == ("", {})  # the icons are the TUI's alone
+
+
+@pytest.mark.parametrize(
+    "content", [None, "{not json", "[]", '{"theme": ["x"], "looks": 3}', '{"theme": "no", "looks": {"grid": {}}}']
+)
+def test_a_bad_file_gives_no_saved_look(content: str | None, tmp_path: Path) -> None:
+    file = tmp_path / "tui.json"
+    if content is not None:
+        file.write_text(content, encoding="utf-8")
+
+    assert store.saved_look(file) == ("", {})
+    assert file.exists() == (content is not None)
+
+
+@pytest.mark.parametrize("height", [24, 36])
+@pytest.mark.parametrize("width", [56, 60, 68])
+@pytest.mark.parametrize("style", ["box", "plain", "underline", "filled"])
+def test_a_narrow_terminal_keeps_the_names_switch_whole(style: str, width: int, height: int) -> None:
+    m = State(tabs=(Trace(host=Field("192.0.2.1")),), looks=(("input", style),))
+    screen = Tester(app.make(m), (width, height), cmds=True).screen()
+    assert "names" in screen, screen
+    assert "━━●" in screen, screen

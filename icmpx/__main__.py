@@ -35,10 +35,11 @@ def _ping(args: argparse.Namespace) -> int:
                 rtts.append(reply.rtt)
                 print("\r" * bool(line) + str(reply).ljust(len(line)), flush=True)
                 if shown:
-                    from ._live import trend
+                    from ._live import colored, trend
 
-                    line = f"Trend  {trend(rtts)}"
-                    print(line, end="", flush=True)
+                    bars = trend(rtts)
+                    line = f"Trend  {bars}"  # plain: its length is the columns the next reply must cover
+                    print(f"Trend  {colored(bars)}", end="", flush=True)
                 if stats.sent < args.count:
                     time.sleep(args.interval)
         except KeyboardInterrupt:

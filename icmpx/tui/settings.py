@@ -66,7 +66,7 @@ def dialog(d: Draft) -> Modal:
 
 def open_look(m: Any) -> Any:
     """The theme, the style of the components, the icons and the spacing; each change shows on the screen behind."""
-    own = {"icons": "large" if m.big_icons else "small", "space": "compact" if m.compact else "roomy"}
+    own = {"icons": m.icons, "space": "compact" if m.compact else "roomy"}
     items = [Setting("theme", "Theme", look.theme.name, options=tuple(THEMES), help="the colors")]
     for key, label, options, text in LOOKS:
         now = own[key] if key in own else getattr(look, key)

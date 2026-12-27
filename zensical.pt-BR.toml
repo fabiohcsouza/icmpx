@@ -1,0 +1,49 @@
+# The documentation site, Portuguese. English: zensical.toml. Build both: uv run --group docs task docs
+[project]
+site_name = "icmpx"
+site_description = "Ping e traceroute ICMP em Python, com linha de comando, interface de terminal e interface desktop."
+site_url = "https://fabiohcsouza.github.io/icmpx/pt-BR/"
+docs_dir = "docs/pt-BR"
+site_dir = "site/pt-BR"
+nav = [
+  { "Início" = "index.md" },
+  { "Primeiros passos" = [
+    { "Instalação" = "install.md" },
+    { "Começando" = "getting-started.md" },
+    { "Permissões" = "permissions.md" },
+    { "Solução de problemas" = "troubleshooting.md" },
+  ] },
+  { "Tutoriais" = [
+    { "Monitorar vários hosts" = "tutorials/monitor-hosts.md" },
+    { "Achar onde a rota fica lenta" = "tutorials/slow-route.md" },
+    { "Usar os resultados em um script" = "tutorials/script.md" },
+  ] },
+  { "Interfaces" = [
+    { "Linha de comando" = "command-line.md" },
+    { "Interface de terminal" = "terminal-ui.md" },
+    { "Interface desktop" = "desktop-ui.md" },
+  ] },
+  { "Referência" = [
+    { "API Python" = "api.md" },
+    { "Arquitetura" = "how-it-works.md" },
+    { "Changelog" = "https://github.com/fabiohcsouza/icmpx/blob/main/CHANGELOG.md" },
+  ] },
+  { "GitHub" = "https://github.com/fabiohcsouza/icmpx" },
+]
+
+[project.theme]
+name = "folio"
+custom_dir = "overrides"
+language = "pt-BR"
+
+[project.extra]
+generator = false
+alternate = [
+  { name = "English", link = "/icmpx/", lang = "en" },
+  { name = "Português", link = "/icmpx/pt-BR/", lang = "pt-BR" },
+]
+
+[project.extra.folio]
+github = "fabiohcsouza/icmpx"
+pypi = "icmpx"
+links = [{ name = "Documentação", href = "install/" }]
