@@ -454,7 +454,7 @@ dev = [
     { name = "taskipy", specifier = ">=1.14.1" },
     { name = "ty", specifier = ">=0.0.26" },
 ]
-docs = [{ name = "zensical-folio", specifier = ">=0.0.3" }]
+docs = [{ name = "zensical-folio", specifier = ">=0.0.4" }]
 
 [[package]]
 name = "idna"
@@ -1546,14 +1546,14 @@ wheels = [
 
 [[package]]
 name = "zensical-folio"
-version = "0.0.3"
+version = "0.0.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "zensical" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ba/2c/0531afc494ce0e7a7d9c0d94ba5524ac7748b97a49e21a3a6e26e89432a0/zensical_folio-0.0.3.tar.gz", hash = "sha256:5ffc1c99e7da249c85a818a49cb1629eec5a3573d3c5d6d20619ec92114b1278", size = 90033, upload-time = "2026-12-27T07:35:17.849Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/03/7f/e681f08f79ca4022495bcb05776da527f619bc7f1b8708e3ebe1cef2a69a/zensical_folio-0.0.4.tar.gz", hash = "sha256:d89aab1fe208e9614f7b95f432a6e894bd3ccb5d2ac1641ab3b5f1f3323ede06", size = 91048, upload-time = "2026-12-27T07:47:01.134Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/97/90/bc121f475e0e5f9a4288dc3477925343c1a55c9ceff520901f83cc90a1bd/zensical_folio-0.0.3-py3-none-any.whl", hash = "sha256:b375ffbe8d1bf981c77a378ab918c5ec48310fc7368bd7dfc00d81e2375e75c2", size = 99709, upload-time = "2026-12-27T07:35:16.74Z" },
+    { url = "https://files.pythonhosted.org/packages/19/c2/8e1435e007ccf0617c0cb5ba0d632176cb2d28a0c89c016ee6b3ce2b0422/zensical_folio-0.0.4-py3-none-any.whl", hash = "sha256:d17d1c8ebb96a631ad35c6d8970c1d90599a5c2d38cbdb4ef20793cc47cce3b7", size = 100737, upload-time = "2026-12-27T07:46:59.921Z" },
 ]
 
 [[package]]
