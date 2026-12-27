@@ -57,7 +57,17 @@ _idents = itertools.count(secrets.randbits(16))
 
 
 def resolve(host: str) -> str:
-    """The IPv4 address of `host`. Raises `socket.gaierror` when it has none."""
+    """The IPv4 address of `host`.
+
+    ```python
+    from icmpx import resolve
+
+    print(resolve("localhost"))
+    ```
+
+    Raises:
+        socket.gaierror: The name has no IPv4 address.
+    """
     try:
         return str(socket.getaddrinfo(host, None, socket.AF_INET)[0][4][0])
     except UnicodeError as exc:  # getaddrinfo's IDNA step: an empty label ("x..y") or one over 63 characters
@@ -65,7 +75,14 @@ def resolve(host: str) -> str:
 
 
 def reverse_dns(addr: str) -> str | None:
-    """The host name of `addr`, or None when it has none."""
+    """The host name of `addr`, or None when it has none.
+
+    ```python
+    from icmpx import reverse_dns
+
+    print(reverse_dns("127.0.0.1"))
+    ```
+    """
     try:
         return socket.gethostbyaddr(addr)[0]
     except OSError:
@@ -178,6 +195,16 @@ class Client:
     with Client(timeout=2.0) as client:
         print(client.probe("127.0.0.1"))
     ```
+
+    Args:
+        timeout: Seconds to wait for each answer.
+        ttl: TTL of `probe` and `ping`, from 1 to 255.
+        source: Local address to send from. Windows ignores it.
+        privileged: Use a raw socket, never a ping socket.
+
+    Raises:
+        SocketPermissionError: On the first request, when no ICMP socket can be opened.
+        ValueError: On a request, when `ttl` or `size` is out of range.
     """
 
     def __init__(
@@ -289,7 +316,14 @@ class Client:
         timeout: float | None = None,
         size: int = 0,
     ) -> Reply:
-        """Send one echo request and wait for its answer."""
+        """Send one echo request and wait for its answer.
+
+        Args:
+            target: Host name or IPv4 address.
+            ttl: TTL from 1 to 255; `None` uses the client's own.
+            timeout: Seconds to wait; `None` uses the client's own.
+            size: Payload in bytes, from 0 to 65499.
+        """
         return self._echo(
             resolve(target),
             self.ttl if ttl is None else ttl,
@@ -306,7 +340,15 @@ class Client:
         timeout: float | None = None,
         size: int = 0,
     ) -> list[Reply]:
-        """Send `count` echo requests, one every `interval` seconds."""
+        """Send `count` echo requests, one every `interval` seconds.
+
+        Args:
+            target: Host name or IPv4 address.
+            count: Number of requests.
+            interval: Seconds from one request to the next.
+            timeout: Seconds to wait for each answer; `None` uses the client's own.
+            size: Payload in bytes, from 0 to 65499.
+        """
         addr = resolve(target)
         wait = self.timeout if timeout is None else timeout
         replies: list[Reply] = []
@@ -328,7 +370,16 @@ class Client:
         size: int = 0,
         resolve_dns: bool = False,
     ) -> list[Hop]:
-        """Probe each TTL from 1 up, stopping where the target answers or is reported unreachable."""
+        """Probe each TTL from 1 up, stopping where the target answers or is reported unreachable.
+
+        Args:
+            target: Host name or IPv4 address.
+            max_hops: Highest TTL to probe.
+            probes: Requests per TTL.
+            timeout: Seconds to wait for each answer; `None` uses the client's own.
+            size: Payload in bytes, from 0 to 65499.
+            resolve_dns: Fill `Hop.hostname`.
+        """
         return list(
             self.hops(target, max_hops=max_hops, probes=probes, timeout=timeout, size=size, resolve_dns=resolve_dns)
         )
@@ -359,6 +410,17 @@ class Client:
 def probe(target: str, *, ttl: int = 64, timeout: float = 1.0, size: int = 0) -> Reply:
     """Send one echo request on a socket opened for this call.
 
+    Args:
+        target: Host name or IPv4 address.
+        ttl: TTL from 1 to 255.
+        timeout: Seconds to wait for the answer.
+        size: Payload in bytes, from 0 to 65499.
+
+    Raises:
+        socket.gaierror: The host name has no IPv4 address.
+        SocketPermissionError: No ICMP socket can be opened.
+        ValueError: An argument is out of range.
+
     ```python
     import icmpx
 
@@ -379,6 +441,18 @@ def ping(
     size: int = 0,
 ) -> list[Reply]:
     """Ping on a socket opened for this call.
+
+    Args:
+        target: Host name or IPv4 address.
+        count: Number of requests.
+        interval: Seconds from one request to the next.
+        timeout: Seconds to wait for each answer.
+        size: Payload in bytes, from 0 to 65499.
+
+    Raises:
+        socket.gaierror: The host name has no IPv4 address.
+        SocketPermissionError: No ICMP socket can be opened.
+        ValueError: An argument is out of range.
 
     ```python
     import icmpx
@@ -401,6 +475,19 @@ def traceroute(
     resolve_dns: bool = False,
 ) -> list[Hop]:
     """Traceroute on a socket opened for this call.
+
+    Args:
+        target: Host name or IPv4 address.
+        max_hops: Highest TTL to probe.
+        probes: Requests per TTL.
+        timeout: Seconds to wait for each answer.
+        size: Payload in bytes, from 0 to 65499.
+        resolve_dns: Fill `Hop.hostname`.
+
+    Raises:
+        socket.gaierror: The host name has no IPv4 address.
+        SocketPermissionError: No ICMP socket can be opened.
+        ValueError: An argument is out of range.
 
     ```python
     import icmpx

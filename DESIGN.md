@@ -1,7 +1,5 @@
 # Design
 
-[Português](DESIGN-PT-BR.md)
-
 The rules of the two interfaces: the terminal UI (`icmpx/tui`, made with tuitela) and the desktop UI (`icmpx/gui`, made
 with ardor). Read this before changing a screen, and change it in the same commit when a rule changes.
 

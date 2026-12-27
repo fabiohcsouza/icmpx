@@ -20,6 +20,8 @@ exclude_docs = """
 !/api.md
 !/architecture.md
 !/about.md
+!/development.md
+!/migration.md
 !/examples.md
 !/changelog.md
 """
@@ -45,10 +47,24 @@ nav = [
     { "Architecture" = "architecture.md" },
   ] },
   { "Project" = [
+    { "Development" = "development.md" },
+    { "Migrating from 0.1" = "migration.md" },
     { "Changelog" = "changelog.md" },
     { "About" = "about.md" },
   ] },
 ]
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["."]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+show_root_heading = false
+show_root_toc_entry = false
+show_source = false
+heading_level = 3
+separate_signature = true
+show_signature_annotations = true
+members_order = "source"
 
 [project.theme]
 name = "folio"
