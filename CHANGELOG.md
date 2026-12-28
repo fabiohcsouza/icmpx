@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.2.19] - 2026-12-27
+
+### Changed
+
+- Desktop: pyardor 0.0.69, with tooltips that follow the theme.
+- The Arch `PKGBUILD` and the site header follow each new release.
+
 ## [0.2.18] - 2026-12-27
 
 ### Added
