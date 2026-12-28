@@ -59,7 +59,7 @@ dev = [
     "ty>=0.0.26",
 ]
 docs = [
-    "zensical-folio>=0.0.10",
+    "zensical-folio>=0.0.11",
     "mkdocstrings-python>=2.0",
 ]
 
