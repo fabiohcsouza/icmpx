@@ -76,6 +76,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write # to run docs.yml
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -100,3 +101,7 @@ jobs:
           git -C dev commit -am "chore: PKGBUILD for ${GITHUB_REF_NAME#v}"
           git -C dev pull --rebase
           git -C dev push
+      # the site header shows the release known at build time
+      - run: gh workflow run docs.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
