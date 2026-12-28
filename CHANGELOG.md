@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.2.20] - 2026-12-27
+
+No changes to the library, command line or apps.
+
+### Changed
+
+- Documentation site: zensical-folio 0.0.11, with compact, normal and wide text widths.
+- An `AGENTS.md` describes the repository layout, checks and release steps.
+
 ## [0.2.19] - 2026-12-27
 
 ### Changed
